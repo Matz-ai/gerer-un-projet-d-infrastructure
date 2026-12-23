@@ -1,0 +1,28 @@
+name: sport-data-solution
+
+services:
+  postgres:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_DB: sport
+      POSTGRES_USER: admin
+      # « :? » : le démarrage échoue si le mot de passe manque, plutôt que d'en utiliser un par défaut.
+      POSTGRES_PASSWORD: ${ADMIN_PASSWORD:?à définir dans .env}
+      PIPELINE_PASSWORD: ${PIPELINE_PASSWORD:?à définir dans .env}
+      POWERBI_PASSWORD: ${POWERBI_PASSWORD:?à définir dans .env}
+    ports:
+      # 127.0.0.1 : données RH, la base n'est pas joignable depuis le réseau.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - donnees:/var/lib/postgresql/data
+      # Joués dans l'ordre, une seule fois, quand le volume est vide.
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1 : pendant l'initialisation, Postgres n'écoute pas encore en TCP.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U admin -d sport"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  donnees:
