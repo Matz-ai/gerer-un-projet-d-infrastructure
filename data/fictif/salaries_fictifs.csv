@@ -1,0 +1,61 @@
+id_salarie,nom,prenom,departement,salaire_brut_annuel,moyen_deplacement,distance_domicile_km,sport_declare
+90001,FICTIF-01,Alice,Support,67500,velo,19.1,Yoga
+90002,FICTIF-02,Bruno,Finance,29500,voiture,10.2,
+90003,FICTIF-03,Chloé,Support,52500,velo,2.7,Course à pied
+90004,FICTIF-04,David,Finance,33500,voiture,28.3,
+90005,FICTIF-05,Emma,Marketing,62500,marche,22.0,Course à pied
+90006,FICTIF-06,Farid,Ventes,44500,velo,2.8,Escalade
+90007,FICTIF-07,Gaëlle,Finance,69500,marche,4.8,Escalade
+90008,FICTIF-08,Hugo,R&D,32000,voiture,40.1,Course à pied
+90009,FICTIF-09,Inès,Ventes,57500,voiture,8.3,Natation
+90010,FICTIF-10,Jules,Support,49000,velo,10.4,Yoga
+90011,FICTIF-11,Karim,Ventes,31000,velo,14.6,Escalade
+90012,FICTIF-12,Léa,Support,44000,velo,31.5,Course à pied
+90013,FICTIF-13,Marc,Ventes,47500,marche,4.3,Natation
+90014,FICTIF-14,Nadia,Marketing,61500,transports,4.5,Yoga
+90015,FICTIF-15,Oscar,R&D,64000,velo,8.1,Yoga
+90016,FICTIF-16,Paula,Marketing,43000,transports,5.5,Tennis
+90017,FICTIF-17,Quentin,R&D,67000,marche,1.0,Tennis
+90018,FICTIF-18,Rose,Support,68500,velo,,Natation
+90019,FICTIF-19,Samir,Marketing,57500,velo,5.0,Yoga
+90020,FICTIF-20,Théo,Ventes,51000,velo,4.3,Yoga
+90021,FICTIF-21,Alice,Support,51500,transports,6.0,Vélo
+90022,FICTIF-22,Bruno,R&D,71000,transports,35.0,Randonnée
+90023,FICTIF-23,Chloé,Ventes,35500,voiture,53.6,Vélo
+90024,FICTIF-24,David,Marketing,57000,velo,13.9,
+90025,FICTIF-25,Emma,Marketing,35000,velo,6.7,Randonnée
+90026,FICTIF-26,Farid,Ventes,70000,voiture,36.1,
+90027,FICTIF-27,Gaëlle,Marketing,55000,voiture,41.0,
+90028,FICTIF-28,Hugo,Support,51000,voiture,48.9,Course à pied
+90029,FICTIF-29,Inès,Marketing,38000,transports,26.5,Vélo
+90030,FICTIF-30,Jules,R&D,64000,transports,9.0,Course à pied
+90031,FICTIF-31,Karim,Marketing,49000,voiture,13.3,Course à pied
+90032,FICTIF-32,Léa,Ventes,66500,velo,13.1,Randonnée
+90033,FICTIF-33,Marc,Marketing,33000,voiture,25.0,
+90034,FICTIF-34,Nadia,R&D,31000,transports,20.8,Tennis
+90035,FICTIF-35,Oscar,Support,70000,velo,15.3,Course à pied
+90036,FICTIF-36,Paula,Finance,49000,velo,19.1,Escalade
+90037,FICTIF-37,Quentin,R&D,67000,marche,6.2,
+90038,FICTIF-38,Rose,Finance,49000,voiture,51.5,
+90039,FICTIF-39,Samir,Finance,60500,velo,15.9,
+90040,FICTIF-40,Théo,Finance,38000,velo,13.5,
+90041,FICTIF-41,Alice,Ventes,38500,transports,30.4,Randonnée
+90042,FICTIF-42,Bruno,Marketing,43500,voiture,6.6,Vélo
+90043,FICTIF-43,Chloé,R&D,54500,voiture,38.3,
+90044,FICTIF-44,David,R&D,31000,voiture,59.3,Vélo
+90045,FICTIF-45,Emma,Ventes,56500,transports,10.3,Escalade
+90046,FICTIF-46,Farid,R&D,67000,marche,4.1,Tennis
+90047,FICTIF-47,Gaëlle,Ventes,56500,marche,7.3,
+90048,FICTIF-48,Hugo,R&D,31500,transports,32.2,
+90049,FICTIF-49,Inès,Support,31000,voiture,26.8,
+90050,FICTIF-50,Jules,Marketing,35500,velo,19.9,Natation
+90051,FICTIF-51,Karim,Finance,56000,voiture,13.0,Randonnée
+90052,FICTIF-52,Léa,Ventes,27000,velo,11.9,Tennis
+90053,FICTIF-53,Marc,Ventes,53500,voiture,10.7,
+90054,FICTIF-54,Nadia,Ventes,27500,velo,16.9,Randonnée
+90055,FICTIF-55,Oscar,Finance,46500,voiture,18.2,Natation
+90056,FICTIF-56,Paula,R&D,55000,velo,3.1,Yoga
+90057,FICTIF-57,Quentin,Finance,34000,voiture,28.1,Escalade
+90058,FICTIF-58,Rose,Support,37500,voiture,6.0,Yoga
+90059,FICTIF-59,Samir,Support,65500,velo,5.1,
+90060,FICTIF-60,Théo,Finance,59500,voiture,8.4,Yoga
