@@ -1,6 +1,6 @@
 # Plan : un lot = une carte, une branche, un résultat vérifiable
 
-- [ ] 1. Socle : PostgreSQL sous Docker, schéma, rôles, paramètres, simulateur d'activités, règles métier, tests
+- [x] 1. Socle : PostgreSQL sous Docker, schéma, rôles, paramètres, simulateur d'activités, règles métier, tests
 - [ ] 2. Vrais fichiers RH et sportifs, contrôle des trajets avec Google Maps
 - [ ] 3. Temps réel : nouvelle activité vers Slack (Redpanda, Debezium à trancher)
 - [ ] 4. Orchestration et monitoring (Kestra), tests de données (Soda), recalcul de l'historique
