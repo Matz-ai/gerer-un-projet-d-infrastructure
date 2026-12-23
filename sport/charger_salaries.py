@@ -1,4 +1,4 @@
-"""Charge les salariés FICTIFS. Les vrais fichiers RH arriveront au lot 2."""
+"""Charge les salariés FICTIFS : jeu des tests, sans aucune donnée personnelle réelle."""
 import csv
 from pathlib import Path
 
