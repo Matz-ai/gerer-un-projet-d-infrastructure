@@ -10,6 +10,7 @@ services:
       POSTGRES_PASSWORD: ${ADMIN_PASSWORD:?à définir dans .env}
       PIPELINE_PASSWORD: ${PIPELINE_PASSWORD:?à définir dans .env}
       POWERBI_PASSWORD: ${POWERBI_PASSWORD:?à définir dans .env}
+      TEMPS_REEL_PASSWORD: ${TEMPS_REEL_PASSWORD:?à définir dans .env}
     ports:
       # 127.0.0.1 : données RH, la base n'est pas joignable depuis le réseau.
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
@@ -24,5 +25,26 @@ services:
       timeout: 3s
       retries: 20
 
+  redpanda:
+    # Compatible Kafka, un seul binaire sans ZooKeeper : suffisant pour quelques messages par jour.
+    image: redpandadata/redpanda:v25.1.9
+    command:
+      - redpanda start
+      - --mode dev-container   # un seul nœud, peu de mémoire : un POC, pas la production
+      - --smp 1
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://127.0.0.1:${REDPANDA_PORT:-19092}
+    ports:
+      - "127.0.0.1:${REDPANDA_PORT:-19092}:19092"
+    volumes:
+      # Les messages survivent à un redémarrage : un événement en attente n'est pas perdu.
+      - messages:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 volumes:
   donnees:
+  messages:
