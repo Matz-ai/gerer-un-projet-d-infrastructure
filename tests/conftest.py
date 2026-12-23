@@ -10,6 +10,8 @@ def conn():
     connexion_admin.execute("DELETE FROM rh.eligibilite")
     connexion_admin.execute("DELETE FROM sport.activites")
     connexion_admin.execute("DELETE FROM rh.salaries")
+    connexion_admin.execute("DELETE FROM rh.distances_trajet")
+    connexion_admin.execute("DELETE FROM rh.anomalies_chargement")
     # Valeurs de la consigne, même si quelqu'un a changé les paramètres entre-temps.
     connexion_admin.cursor().executemany(
         "UPDATE rh.parametres SET valeur = %s WHERE cle = %s",
