@@ -1,8 +1,7 @@
 # Consigne : Gérez un projet d'infrastructure (option B, Sport Data Solution)
 
-> Reformulée le 23/12/2026 depuis une copie publique de l'énoncé (juillet 2025), pas depuis la page OpenClassrooms.
-> À confirmer sur la page officielle : que le projet 1838 est bien celui-ci, l'option A, les étapes, les livrables
-> exacts et leur nommage, la durée de la soutenance, la page « Présentation globale de la stack ».
+> Projet 12 du parcours 1039, 70 h supervisées + 70 h personnelles (8 semaines en alternance, 7 mentorats conseillés).
+> Source : https://openclassrooms.com/fr/paths/1039/projects/1838/assignment, relue le 23/12/2026 (texte reformulé).
 
 ## Contexte
 Data engineer chez Sport Data Solution, start-up fondée par Alexandre et Juliette. Juliette veut récompenser les
@@ -26,10 +25,25 @@ Objectifs : tester la faisabilité, savoir quelles données recueillir, chiffrer
 Chaque nouvelle activité publie automatiquement un message Slack (ex. : prénom, sport, distance, durée, encouragement).
 L'historique des indicateurs doit pouvoir être recalculé si un taux ou une source change.
 
-## Restitution
-Support de présentation (architecture, pipeline, monitoring, choix justifiés), démonstration live, rapport Power BI,
-dépôt GitHub avec README détaillé. Outils libres : robuste, sécurisé, fonctionnel.
-Architecture donnée en exemple, non imposée : PostgreSQL, Debezium, Redpanda, Python vers Slack, Spark, Delta Lake, Power BI.
+## Livrables (zip « Titre_du_projet_(Option B) nom_prénom », déposé 48 h avant la soutenance, 200 Mo maximum)
+1. Support de présentation en PDF : `ZINZEN_Mathieu_Option_B_1_support_122026`
+2. Lien GitHub avec tout le code : `ZINZEN_Mathieu_Option_B_2_lien_122026` ; « Option B » dans le titre du projet
+3. Fichier Power BI (ou équivalent) avec les résultats
+
+## Soutenance (30 min, enregistrée, l'évaluateur joue Juliette)
+- 15 min de présentation (refusée sous 10 ou au-delà de 20), démonstration live comprise :
+  - changer le pourcentage de la prime et montrer l'évolution ;
+  - insérer une nouvelle course, visible dans Slack ET dans le rapport final.
+- 10 min de discussion : pertinence des outils, choix face aux défis techniques, scalabilité, qualité des flux.
+- 5 min de débrief.
+
+## Compétences évaluées
+- Ajuster les requêtes et les paramétrages des pipelines
+- Concevoir un système de suivi des flux pour valider leur intégration en continu
+- Mettre en place un pipeline automatisé et adapté au besoin
+
+Outils libres. Architecture d'exemple de la note de cadrage, non imposée : PostgreSQL, Debezium, Redpanda, Python vers
+Slack, Spark, Delta Lake, Power BI.
 
 ## Fichiers fournis
-Données RH et données sportives (.xlsx), à télécharger sur la page OpenClassrooms dans `data/raw/` (non versionnés).
+Données RH et données sportives (.xlsx), et la note de cadrage, téléchargés dans `data/raw/` (non versionnés). 161 salariés.
