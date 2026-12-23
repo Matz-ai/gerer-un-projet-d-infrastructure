@@ -1,9 +1,22 @@
-# Sport Data Solution : avantages sportifs (POC)
+# Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
 **État : lots 1 à 3.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
 Les distances domicile-bureau attendent une clé Google Maps : sans elle, aucun trajet n'est validé et
 aucune prime n'est versée (68 trajets « à vérifier », 172 482,50 € de prime au maximum).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  F[Fichiers RH et sport] --> P[(PostgreSQL)]
+  S[Simulateur 12 mois] --> P
+  N[Nouvelle activité] --> P
+  G[Google Maps, clé à créer] -.-> P
+  P --> R[Redpanda] --> K[Slack, webhook à créer]
+  P -.-> B[Power BI, à faire]
+  O[Kestra et Soda, à faire] -.-> P
+```
 
 ## Installation
 
