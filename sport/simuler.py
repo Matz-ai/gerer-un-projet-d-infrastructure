@@ -8,13 +8,24 @@ from sport.base import connexion
 GRAINE = 42
 
 # Sport -> (distance min, max en km), (vitesse min, max en km/h). None = la distance n'a pas de sens.
+# Couvre tous les sports du fichier sportif reçu, plus Vélo et Yoga pour les séances « autre sport ».
 SPORTS = {
     "Course à pied": ((3, 18), (8, 14)),
     "Vélo": ((8, 70), (15, 30)),
     "Randonnée": ((5, 22), (3, 5)),
     "Natation": ((0.5, 3), (1.5, 3.5)),
+    "Triathlon": ((25, 60), (15, 25)),  # sprint à olympique, vitesse moyenne des trois épreuves
+    "Voile": ((5, 30), (5, 15)),
+    "Équitation": ((5, 25), (6, 15)),
     "Escalade": None,
     "Tennis": None,
+    "Tennis de table": None,
+    "Badminton": None,
+    "Football": None,
+    "Rugby": None,
+    "Basketball": None,
+    "Judo": None,
+    "Boxe": None,
     "Yoga": None,
 }
 COMMENTAIRES = [None, None, None, "Belle séance !", "Reprise en douceur", "Un peu de vent aujourd'hui"]
@@ -35,8 +46,11 @@ def simuler(salaries, date_reference, graine=GRAINE):
     nb_jours = (date_reference - premier_jour).days  # s'arrête la veille : aucune activité future
     activites = []
     for id_salarie, sport_declare in salaries:
-        # Cohérence avec le fichier RH : un salarié sans sport déclaré bouge peu.
-        nb = hasard.randint(20, 150) if sport_declare else hasard.randint(0, 18)
+        # Sans sport déclaré, aucune activité : en inventer donnerait des journées bien-être
+        # à des salariés qui n'ont rien déclaré. Une vraie activité (lot 3) reste possible.
+        if not sport_declare:
+            continue
+        nb = hasard.randint(20, 150)
         # Jours tirés sans remise : une activité par jour au plus, donc pas de chevauchement.
         for decalage in sorted(hasard.sample(range(nb_jours), nb)):
             # 80 % des séances dans le sport déclaré, le reste au hasard.

@@ -29,13 +29,20 @@ def test_29_fevrier():
 
 def test_distances_et_vitesses():
     # Bornes écrites ici à la main, pour ne pas vérifier le simulateur avec ses propres réglages.
-    vitesse_max = {"Course à pied": 15, "Vélo": 35, "Randonnée": 6, "Natation": 5}
+    vitesse_max = {"Course à pied": 15, "Vélo": 35, "Randonnée": 6, "Natation": 5,
+                   "Triathlon": 30, "Voile": 20, "Équitation": 20}
     for _, debut, sport, distance_m, fin, _ in ACTIVITES:
-        if sport in ("Escalade", "Tennis", "Yoga"):
+        if sport not in vitesse_max:
             assert distance_m is None
         else:
             assert distance_m > 0
             assert 1 <= distance_m / 1000 / ((fin - debut) / timedelta(hours=1)) <= vitesse_max[sport]
+
+
+def test_sans_sport_declare_aucune_activite():
+    sans_sport = {id_salarie for id_salarie, sport in SALARIES if not sport}
+    assert sans_sport
+    assert not {id_salarie for id_salarie, *_ in ACTIVITES} & sans_sport
 
 
 def test_sports_du_fichier_connus():
