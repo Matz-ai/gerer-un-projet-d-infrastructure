@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "benef_dep",
   "position": {
-    "x": 756,
-    "y": 170,
+    "x": 754,
+    "y": 168,
     "z": 8000,
     "height": 284,
-    "width": 500,
+    "width": 506,
     "tabOrder": 8000
   },
   "visual": {

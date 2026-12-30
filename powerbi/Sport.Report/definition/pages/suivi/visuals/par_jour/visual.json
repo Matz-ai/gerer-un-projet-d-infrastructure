@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_jour",
   "position": {
-    "x": 836,
-    "y": 170,
+    "x": 840,
+    "y": 168,
     "z": 25000,
-    "height": 268,
+    "height": 262,
     "width": 420,
     "tabOrder": 25000
   },

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "trajets",
   "position": {
-    "x": 24,
-    "y": 474,
+    "x": 20,
+    "y": 466,
     "z": 9000,
-    "height": 234,
-    "width": 700,
+    "height": 240,
+    "width": 720,
     "tabOrder": 9000
   },
   "visual": {

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_tranche",
   "position": {
-    "x": 24,
-    "y": 170,
+    "x": 20,
+    "y": 168,
     "z": 13000,
     "height": 538,
-    "width": 600,
+    "width": 613,
     "tabOrder": 13000
   },
   "visual": {

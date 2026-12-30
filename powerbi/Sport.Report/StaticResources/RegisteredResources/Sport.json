@@ -43,12 +43,25 @@
       "*": {
         "background": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            },
+            "transparency": 0
           }
         ],
         "border": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#d5d8dc"
+              }
+            },
+            "radius": 0,
+            "width": 1
           }
         ],
         "title": [
@@ -65,10 +78,10 @@
         ],
         "padding": [
           {
-            "top": 4,
-            "bottom": 4,
-            "left": 4,
-            "right": 4
+            "top": 10,
+            "bottom": 8,
+            "left": 14,
+            "right": 14
           }
         ]
       }
@@ -315,6 +328,86 @@
             },
             "fontFamily": "Segoe UI",
             "fontSize": 10
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 4,
+            "right": 4
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 4,
+            "right": 4
+          }
+        ],
+        "items": [
+          {
+            "background": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#252423"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 4,
+            "right": 4
           }
         ]
       }

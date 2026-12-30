@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_date",
   "position": {
-    "x": 756,
-    "y": 474,
+    "x": 754,
+    "y": 466,
     "z": 10000,
-    "height": 234,
-    "width": 500,
+    "height": 240,
+    "width": 506,
     "tabOrder": 10000
   },
   "visual": {

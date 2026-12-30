@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_sport",
   "position": {
-    "x": 876,
-    "y": 170,
+    "x": 874,
+    "y": 168,
     "z": 19000,
     "height": 538,
-    "width": 380,
+    "width": 386,
     "tabOrder": 19000
   },
   "visual": {

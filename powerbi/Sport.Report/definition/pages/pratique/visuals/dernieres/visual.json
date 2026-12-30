@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "dernieres",
   "position": {
-    "x": 24,
-    "y": 420,
+    "x": 20,
+    "y": 436,
     "z": 20000,
-    "height": 288,
-    "width": 820,
+    "height": 270,
+    "width": 840,
     "tabOrder": 20000
   },
   "visual": {

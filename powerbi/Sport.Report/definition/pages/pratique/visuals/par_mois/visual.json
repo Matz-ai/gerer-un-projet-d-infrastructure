@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_mois",
   "position": {
-    "x": 24,
-    "y": 170,
+    "x": 20,
+    "y": 168,
     "z": 18000,
-    "height": 232,
-    "width": 820,
+    "height": 254,
+    "width": 840,
     "tabOrder": 18000
   },
   "visual": {

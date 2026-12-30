@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "durees",
   "position": {
-    "x": 836,
-    "y": 456,
+    "x": 840,
+    "y": 444,
     "z": 27000,
-    "height": 252,
+    "height": 262,
     "width": 420,
     "tabOrder": 27000
   },
