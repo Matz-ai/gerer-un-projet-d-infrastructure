@@ -14,12 +14,10 @@ et 475 jours de bien-être. Les activités sportives sont simulées.
 
 ```mermaid
 flowchart LR
-  F[Fichiers RH et sport] --> P[(PostgreSQL)]
-  G[Google Maps] -->|distances| P
-  A[Activités sportives] --> P
+  F[Fichiers RH et sport<br>Activités sportives<br>Distances Google Maps] --> P[(PostgreSQL)]
+  K[Kestra + Soda<br>tous les jours à 6 h] --> P
   P --> R[Redpanda] --> S[Slack]
   P --> B[Power BI]
-  K[Kestra + Soda] -->|tous les jours à 6 h| P
 ```
 
 - PostgreSQL stocke les données et fait les calculs. Les règles (taux, seuils) sont dans une table.
