@@ -1,0 +1,9 @@
+# Connexion de Soda à la base, avec le rôle limité du pipeline. Aucun compte Soda Cloud : tout reste local.
+type: postgres
+name: base
+connection:
+  host: ${env.POSTGRES_HOST}
+  port: ${env.POSTGRES_PORT}
+  database: sport
+  user: pipeline
+  password: ${env.PIPELINE_PASSWORD}

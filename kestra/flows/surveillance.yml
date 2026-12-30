@@ -1,0 +1,36 @@
+id: surveillance
+namespace: sport
+description: |
+  Vérifie toutes les 15 minutes que les activités saisies partent bien vers Slack.
+  Échoue si l'une attend depuis plus de 5 minutes ou si un message a été rejeté depuis le passage précédent.
+
+triggers:
+  - id: tous_les_quarts_d_heure
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/15 * * * *"
+    # L'état d'hier n'intéresse plus personne : pas de rattrapage.
+    recoverMissedSchedules: NONE
+
+tasks:
+  # Pas de relance : le passage suivant est dans 15 minutes, et une relance ne reverrait pas les rejets déjà signalés.
+  - id: surveiller
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT2M
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+    commands: ["python -m sport.etape surveiller"]
+
+errors:
+  - id: alerter
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+      TACHE: surveiller
+      LIEN: "{{ envs.lien_kestra }}/ui/main/executions/{{ flow.namespace }}/{{ flow.id }}/{{ execution.id }}"
+    commands: ["python -m sport.alerter"]

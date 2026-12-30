@@ -45,6 +45,88 @@ services:
       timeout: 3s
       retries: 20
 
+  # Relais et notifieur : redémarrent seuls, plus besoin de deux terminaux ouverts.
+  relais: &temps_reel
+    build:
+      context: .
+      dockerfile: docker/temps_reel.Dockerfile
+    command: python -m sport.relais
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      TEMPS_REEL_PASSWORD: ${TEMPS_REEL_PASSWORD:?à définir dans .env}
+      REDPANDA_SERVEUR: redpanda:9092
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      TZ: Europe/Paris
+    volumes:
+      - ./sport:/app/sport:ro
+    # init : transmet le signal d'arrêt à Python, sinon Docker attend 10 s puis tue le processus.
+    init: true
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+
+  notifieur:
+    <<: *temps_reel
+    command: python -m sport.notifier
+
+  kestra:
+    build:
+      context: .
+      dockerfile: docker/kestra.Dockerfile
+    # server local : un seul processus et une base interne (H2). Les logs restent lisibles même si PostgreSQL est arrêté.
+    command: server local --no-tutorials -f /app/flows
+    working_dir: /app
+    environment:
+      KESTRA_CONFIGURATION: |
+        datasources:
+          h2:
+            url: jdbc:h2:file:/app/donnees/h2;DB_CLOSE_ON_EXIT=FALSE
+            username: sa
+            password: ""
+            driverClassName: org.h2.Driver
+        kestra:
+          storage:
+            type: local
+            local:
+              basePath: /app/donnees/fichiers
+          anonymousUsageReport:
+            enabled: false
+          server:
+            basicAuth:
+              username: ${KESTRA_UTILISATEUR:?à définir dans .env}
+              password: ${KESTRA_MOT_DE_PASSE:?à définir dans .env}
+      # Lue par les flows ({{ envs.lien_kestra }}) pour le lien de l'alerte.
+      ENV_LIEN_KESTRA: http://127.0.0.1:${KESTRA_PORT:-8085}
+      PYTHONPATH: /app/code
+      PYTHONUNBUFFERED: 1
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      # Seulement le rôle limité : un flow ne peut changer ni la structure ni les règles métier.
+      PIPELINE_PASSWORD: ${PIPELINE_PASSWORD:?à définir dans .env}
+      DOSSIER_DONNEES: /donnees
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      TZ: Europe/Paris
+    ports:
+      - "127.0.0.1:${KESTRA_PORT:-8085}:8080"
+    volumes:
+      - kestra:/app/donnees
+      - ./kestra/flows:/app/flows:ro
+      - ./sport:/app/code/sport:ro
+      - ./soda:/app/code/soda:ro
+      - ${DOSSIER_DONNEES:-./data/raw}:/donnees:ro
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
 volumes:
   donnees:
   messages:
+  kestra:

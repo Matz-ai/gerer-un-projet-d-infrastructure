@@ -1,0 +1,38 @@
+# Salariés : de quoi calculer une prime juste. Le détail « que faire si KO » est dans le README.
+dataset: base/sport/rh/salaries
+checks:
+  # 161 salariés reçus le 23/12. Hors de cette plage, le fichier est tronqué ou n'est pas le bon.
+  - row_count:
+      name: entre 100 et 1000 salariés
+      threshold:
+        must_be_between:
+          greater_than_or_equal: 100
+          less_than_or_equal: 1000
+columns:
+  - name: id_salarie
+    checks:
+      - missing:
+          name: identifiant présent
+      - duplicate:
+          name: identifiant unique
+  - name: departement
+    checks:
+      - missing:
+          name: département présent
+  - name: salaire_brut_annuel
+    checks:
+      - invalid:
+          name: salaire plausible (au plus 1 M€, jamais nul)
+          valid_min: 1
+          valid_max: 1000000
+  - name: moyen_deplacement
+    checks:
+      - invalid:
+          name: mode de déplacement connu
+          valid_values: [marche, velo, transports, voiture]
+  - name: distance_domicile_km
+    checks:
+      # Une distance vide est permise : elle attend Google Maps et le trajet reste « à vérifier ».
+      - invalid:
+          name: distance domicile-bureau non négative
+          valid_min: 0

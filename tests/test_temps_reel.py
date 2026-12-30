@@ -133,6 +133,8 @@ def test_message_invalide_ou_inconnu_mis_de_cote(base, brut):
     producteur = FauxProducteur()
     assert traiter(brut, base, producteur, url="") == "rejeté"
     assert producteur.messages[0][:2] == ("activites.rejets", brut)
+    base.execute("RESET ROLE")  # temps_reel écrit les rejets sans pouvoir les lire
+    assert base.execute("SELECT count(*) FROM suivi.rejets WHERE recu_le = now()").fetchone() == (1,)
 
 
 def test_slack_en_panne_puis_retabli(base, faux_slack):
