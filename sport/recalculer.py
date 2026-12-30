@@ -16,7 +16,8 @@ def recalculer(conn, aujourd_hui):
 def changer_taux(conn, pourcentage):
     if not 0 <= pourcentage <= 100:
         raise ValueError(f"taux hors de 0 à 100 % : {pourcentage}")
-    conn.execute("UPDATE rh.parametres SET valeur = %s::numeric / 100 WHERE cle = 'taux_prime'", (str(pourcentage),))
+    conn.execute("UPDATE rh.parametres SET valeur = trim_scale(%s::numeric / 100) WHERE cle = 'taux_prime'",
+                 (str(pourcentage),))
 
 
 def indicateurs(conn):

@@ -132,3 +132,86 @@ Choix : `SLACK_WEBHOOK_URL` vide écrit le message dans les logs ; les tests uti
 Choix : quelques messages par jour, et l'ordre des activités est conservé. Pour monter en charge : plusieurs
 partitions avec l'identifiant du salarié comme clé (ordre gardé par salarié) et plusieurs notifieurs dans le même groupe.
 Écarté : un cluster de trois nœuds, sans objet pour un POC.
+
+# Décisions du lot 4 : orchestration, surveillance, tests de données
+
+**Kestra**
+Choix : flows en YAML versionnés, relances, historique et bouton de reprise fournis, dans un seul conteneur.
+Écarté : cron, qui n'a ni reprise ni historique ; Airflow, plus lourd (plusieurs services) pour quatre étapes.
+
+**Les commandes tournent dans le conteneur Kestra**
+Choix : image légère avec Python ajouté ; une seule image à construire.
+Écarté : un conteneur par tâche, qui demande de donner à Kestra l'accès à Docker, donc à tout le poste.
+
+**Kestra garde son historique dans sa propre base (H2)**
+Choix : si PostgreSQL tombe, Kestra peut encore montrer l'échec et alerter.
+Écarté : le ranger dans la base du projet, qui ferait tomber la surveillance avec ce qu'elle surveille. En production : une base PostgreSQL à part.
+
+**Le simulateur reste hors des flows**
+Choix : il fabrique un historique de démo, une fois, à la main ; un test vérifie qu'aucune exécution planifiée n'efface une activité en direct.
+Écarté : le mettre en première étape, qui changerait l'historique chaque matin.
+
+**Salarié disparu du fichier avec une activité en direct : confirmation**
+Choix : le chargement est refusé tant qu'une personne n'a pas lancé `--retirer-partis` ; une saisie réelle ne se recrée pas.
+Écarté : appliquer « le fichier fait foi » (lot 2) sans condition, un fichier tronqué effacerait des saisies.
+
+**Relances : pas sur les contrôles**
+Choix : 3 tentatives à 20 s pour charger, trajets et calculer, car une coupure se règle souvent seule.
+Écarté : relancer aussi les contrôles, une donnée fausse le reste ; on perdrait une minute avant l'alerte.
+
+**Soda Core**
+Choix : des contrôles lisibles en YAML, joués en SQL dans la base, donc sans sortir de donnée RH. Statistiques d'usage coupées dans le code.
+Écarté : Great Expectations, plus de code pour 22 contrôles ; des tests pytest, qui vérifient le code et non les données du jour.
+
+**Contrôler après l'écriture**
+Choix : simple, et un KO est visible tout de suite. **Limite** : le rapport montre déjà le résultat douteux.
+Écarté : écrire dans des tables d'attente puis publier si tout est OK, la bonne suite si le rapport sert à payer.
+
+**Recalculer toutes les dates**
+Choix : le volume le permet (322 résultats en moins d'une seconde) et rien ne reste à l'ancien taux.
+Limite : le taux, les salaires et les salariés d'aujourd'hui s'appliquent aussi au passé ; pour garder « ce qui a été payé », il faudrait dater les règles.
+Écarté : ne recalculer que la dernière date, qui laisserait deux taux dans le même graphique.
+
+**Prime « en attente » gardée à part**
+Choix : sans clé Google la prime versée vaut 0 à tous les taux ; le montant en attente rend l'effet du taux visible sans rien promettre.
+Écarté : compter ces trajets comme validés.
+
+**Table de suivi en plus de Kestra**
+Choix : `suivi.etapes` se lit en SQL et dans Power BI, avec le nombre de lignes. Si PostgreSQL est arrêté, l'échec n'est que dans Kestra.
+Écarté : Prometheus et Grafana, deux services de plus pour quelques mesures par jour.
+
+**Alerte sans le détail de l'erreur**
+Choix : flow, étape et lien ; une erreur SQL peut citer un nom ou un salaire, et un canal Slack est lu par beaucoup de monde.
+Écarté : coller le message d'erreur. Limite : si Kestra ou le poste est arrêté, personne n'alerte ; il faudrait une surveillance extérieure.
+
+**Relais et notifieur en services Docker**
+Choix : démarrés avec le reste, relancés seuls, une seule image Python.
+Écarté : deux terminaux ouverts, qu'une fermeture de session arrête sans bruit.
+
+## Scalabilité : que se passe-t-il si le volume grandit ?
+
+**Volume actuel.** 161 salariés, 8 806 activités, un pipeline d'environ 2 s. Un seul serveur suffit largement.
+
+**Dix fois plus de salariés.** Rien à changer dans l'architecture : le calcul est une requête SQL dans la base. Il faut relever
+le plafond du contrôle de volumétrie (1000 salariés). Le premier frein est Google Maps (coût et quota), déjà limité par le cache.
+
+**Des millions d'activités.** Dans l'ordre : découper `sport.activites` par mois, ne recalculer que les dates touchées,
+puis donner à Power BI des tables déjà agrégées. Spark ne se justifie que si une seule machine ne suffit plus.
+
+**Beaucoup d'activités en direct.** L'outbox encaisse un pic sans rien perdre : les messages attendent. Pour aller plus vite :
+plusieurs partitions Redpanda avec le salarié comme clé, plusieurs notifieurs dans le même groupe, Debezium à la place du
+relais. Le vrai plafond est Slack, environ un message par seconde et par canal : il faudrait regrouper les messages.
+
+**Plus de flows.** Kestra sur sa base PostgreSQL, avec des exécuteurs séparés. **Non mesuré** : aucun test de charge n'a été fait.
+
+## Qualité des flux : comment sait-on que les données sont justes ?
+
+1. **À l'entrée** : les anomalies bloquantes refusent tout le fichier, la base garde le précédent.
+2. **Dans la base** : clés, contraintes et transactions ; un calcul interrompu ne laisse rien à moitié.
+3. **À la sortie** : 22 contrôles Soda, un KO fait échouer le flow.
+4. **En temps réel** : message illisible mis de côté et compté, doublon repéré, attente de plus de 5 minutes signalée.
+5. **Relance sans risque** : chaque étape peut être rejouée sans doublon, donc *Restart* est toujours permis.
+6. **Trace** : début, fin, état et lignes de chaque étape, anomalies de chaque chargement, taux gardé avec chaque résultat.
+
+Ce que cela ne garantit pas : une valeur plausible mais fausse (un salaire mal saisi) passe. Seules les RH peuvent la voir.
+`suivi.etapes` grossit d'une centaine de lignes par jour, sans purge pour l'instant.

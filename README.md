@@ -1,7 +1,7 @@
 # Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
-**État : lots 1 à 3.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
+**État : lots 1 à 4.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
 Les distances domicile-bureau attendent une clé Google Maps : sans elle, aucun trajet n'est validé et
 aucune prime n'est versée (68 trajets « à vérifier », 172 482,50 € de prime au maximum).
 
@@ -15,7 +15,9 @@ flowchart LR
   G[Google Maps, clé à créer] -.-> P
   P --> R[Redpanda] --> K[Slack, webhook à créer]
   P -.-> B[Power BI, à faire]
-  O[Kestra et Soda, à faire] -.-> P
+  O[Kestra : charger, trajets, calculer] -->|chaque jour| P
+  O --> T[Soda : 22 contrôles] --> P
+  O -->|échec| K
 ```
 
 ## Installation
@@ -23,8 +25,8 @@ flowchart LR
 Il faut Docker et Python 3.12. Commandes PowerShell, depuis la racine du dépôt :
 
 ```powershell
-Copy-Item .env.example .env          # puis remplacer les quatre mots de passe dans .env
-docker compose up -d --wait
+Copy-Item .env.example .env          # puis remplacer les cinq mots de passe dans .env
+docker compose up -d --wait          # base, Redpanda, relais, notifieur, Kestra (quelques minutes la première fois)
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
@@ -32,13 +34,24 @@ python -m venv .venv
 Les fichiers reçus (`donnees_rh.xlsx`, `donnees_sportives.xlsx`) vont dans `data/raw/`, ou dans le dossier indiqué
 par `DOSSIER_DONNEES` dans `.env`. Ils ne sont jamais versionnés.
 
-Base créée au lot 1 : appliquer une fois le script du lot 2, sans perdre les données.
+### Mettre à jour une base existante
+
+Les scripts `sql/` ne sont joués seuls que sur une base vide. Sur une base déjà remplie, les jouer une fois à la main,
+dans l'ordre, **sans perdre de données**. D'abord compléter `.env` avec les nouvelles variables de `.env.example`, sinon
+`docker compose` refuse de démarrer.
 
 ```powershell
+docker compose up -d --wait postgres
+# Base du lot 1 seulement :
 docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/03_vrais_fichiers.sql
+# Base du lot 2 ou avant :
+docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/04_temps_reel.sql
+# Base du lot 3 ou avant :
+docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/05_suivi.sql
+docker compose up -d --wait
 ```
 
-## Lancement
+## Premier lancement
 
 ```powershell
 .venv\Scripts\python -m sport.charger_fichiers   # vrais fichiers, après contrôles
@@ -47,6 +60,7 @@ docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb
 .venv\Scripts\python -m sport.calculer
 ```
 
+Ensuite, Kestra rejoue tout sauf `simuler` chaque matin (voir plus bas).
 Chaque commande se relance sans créer de doublon. `simuler` et `calculer` acceptent `--date AAAA-MM-JJ`
 (aujourd'hui par défaut) : utiliser la même date pour les deux.
 
@@ -70,14 +84,92 @@ reste vide et le trajet « à vérifier ». Les écarts (trop loin ou distance i
 docker compose exec postgres psql -U admin -d sport -c "SELECT * FROM rh.ecarts_trajet"
 ```
 
-Changer une règle (seul l'administrateur en a le droit), puis relancer `sport.calculer` :
+Changer une autre règle que le taux (seul l'administrateur en a le droit), puis lancer `sport.recalculer` :
 
 ```powershell
-docker compose exec postgres psql -U admin -d sport -c "UPDATE rh.parametres SET valeur = 0.07 WHERE cle = 'taux_prime'"
+docker compose exec postgres psql -U admin -d sport -c "SELECT * FROM rh.parametres"   # les clés à modifier par UPDATE
 ```
 
 Le jeu fictif (`data/fictif/`, `python -m sport.charger_salaries`) sert aux tests. Charger les vrais fichiers le
 retire, avec ses activités et résultats.
+
+## Orchestration : Kestra
+
+Interface : http://127.0.0.1:8085 (identifiants dans `.env`). Deux flows, versionnés dans `kestra/flows/` :
+
+| Flow | Quand | Étapes |
+|---|---|---|
+| `pipeline` | chaque jour à 6 h | charger → trajets → calculer → contrôler |
+| `surveillance` | tous les quarts d'heure | événements en attente et rejets du temps réel |
+
+- **Lancer à la main** : ouvrir le flow, bouton *Execute*.
+- **Panne** : les trois premières étapes font jusqu'à 3 tentatives, à 20 s d'intervalle. Ensuite l'exécution passe en rouge
+  (*FAILED*) et une alerte part.
+- **Reprendre** : corriger la cause, ouvrir l'exécution, bouton *Restart*. Seule l'étape en échec et les suivantes sont rejouées.
+- **Modifier un flow** : changer le fichier, puis `docker compose restart kestra`.
+
+**Le simulateur n'est dans aucun flow.** Il remplace les activités simulées, donc il se lance à la main. Une exécution
+planifiée n'efface jamais une activité saisie en direct. Si un salarié qui en a une disparaît du fichier RH, le
+chargement est refusé : il s'agit d'un départ ou d'un fichier tronqué, une personne doit le confirmer :
+
+```powershell
+.venv\Scripts\python -m sport.charger_fichiers --retirer-partis
+```
+
+**Alerte.** Avec `SLACK_WEBHOOK_URL`, un échec envoie sur Slack le flow, l'étape et le lien vers l'exécution, sans le détail
+de l'erreur. Sans webhook, le même texte est écrit dans les logs de la tâche `alerter`.
+
+## Tests de données : Soda
+
+22 contrôles dans `soda/`, joués à la fin du pipeline. **Un seul KO fait échouer le flow** et envoie l'alerte. Les
+statistiques d'usage de Soda sont coupées et rien ne quitte le poste. À la main : `.venv\Scripts\python -m sport.controler`.
+
+| Contrôle | Pourquoi | Que faire si KO |
+|---|---|---|
+| **Volumétrie** : 100 à 1000 salariés, au moins 1000 activités | un fichier tronqué ou un import oublié donne un coût faux sans erreur technique | comparer le nombre de lignes au fichier reçu ; base neuve : lancer `sport.simuler` |
+| **Doublons** : identifiant unique, pas deux activités au même moment, un résultat par salarié et par date | un doublon compte une prime ou une séance deux fois | supprimer la ligne en trop, puis *Restart* |
+| **Dates** : fin après le début et en 24 h au plus, aucune activité future | une date fausse fait entrer ou sortir la séance des 12 mois | corriger la date à la source, puis *Restart* |
+| **Distances non négatives** (domicile et activité), vitesse de 100 km/h au plus | une distance fausse valide un trajet ou révèle des mètres lus comme des kilomètres | corriger la saisie ; pour un trajet, vérifier l'adresse |
+| **Clés cohérentes** : activité et résultat rattachés à un salarié connu | une ligne orpheline disparaît des totaux sans bruit | recharger le fichier RH ; sinon retirer la ligne orpheline |
+| **Champs utiles** : département, mode de déplacement et salaire plausibles (jamais nuls, 1 M€ au plus) | ils décident du droit, du montant et du regroupement | faire corriger le fichier par les RH, puis relancer le flow |
+| **Résultat complet** : chaque salarié a un résultat au dernier calcul, taux égal au taux en vigueur | un calcul oublié après un changement montre un ancien coût | relancer le flow |
+| **Prime** : non négative, versée seulement si le trajet est validé ; nombre d'activités non négatif | payer un trajet non vérifié est l'erreur la plus coûteuse | ne rien payer ; vérifier la règle dans `sport/calculer.py` |
+
+Les contrôles passent **après** l'écriture : en cas de KO, le résultat est déjà dans la base et dans le rapport. L'alerte
+veut dire « ne pas utiliser ces chiffres avant correction ».
+
+## Suivi continu
+
+Trois vues, lisibles par Power BI, sans nom, identifiant ni message d'erreur :
+
+| Vue | Contenu |
+|---|---|
+| `bi.suivi_etapes` | chaque passage d'étape : flow, début, fin, durée, état, lignes traitées |
+| `bi.suivi_temps_reel` | événements en attente, plus ancienne attente, délai d'envoi moyen et maximum, rejets sur 7 jours |
+| `bi.historique_indicateurs` | par date de calcul : taux, primes versées et en attente, jours bien-être |
+
+```powershell
+docker compose exec postgres psql -U admin -d sport -c "SELECT * FROM bi.suivi_etapes ORDER BY debut DESC LIMIT 10"
+docker compose exec postgres psql -U admin -d sport -c "SELECT * FROM bi.suivi_temps_reel"
+```
+
+Le flow `surveillance` échoue si un événement attend depuis plus de 5 minutes, ou si un message a été rejeté depuis son
+dernier passage. Un même rejet n'alerte qu'une fois.
+
+## Recalcul de l'historique
+
+Une commande recharge les fichiers, change le taux si demandé, recalcule **toutes** les dates connues et affiche
+l'avant et l'après :
+
+```powershell
+.venv\Scripts\python -m sport.recalculer --taux 7
+# AVANT   2026-12-30   5.0%   versée 0.00   en attente 172,482.50   475 jours
+# APRÈS   2026-12-30   7.0%   versée 0.00   en attente 241,475.50   475 jours
+.venv\Scripts\python -m sport.recalculer --taux 5      # remettre le taux
+```
+
+Fichier source modifié : remplacer le fichier dans le dossier, puis `sport.recalculer` sans option (ou *Execute* dans Kestra).
+Le montant reste « en attente » tant que Google Maps n'a pas validé les trajets.
 
 ## Temps réel : une nouvelle activité annoncée sur Slack
 
@@ -86,11 +178,10 @@ INSERT activité ─(même transaction, déclencheur)─> sport.evenements ─re
                                                                                         └─ illisible ─> « activites.rejets »
 ```
 
-Lancer le relais et le notifieur, chacun dans son terminal, et les laisser tourner :
+Le relais et le notifieur tournent dans Docker et redémarrent seuls. Suivre les messages :
 
 ```powershell
-.venv\Scripts\python -m sport.relais
-.venv\Scripts\python -m sport.notifier
+docker compose logs -f notifieur
 ```
 
 Démo : une course qui vient de se terminer, puis le recalcul des journées bien-être de la date du jour.
@@ -105,7 +196,7 @@ vues `bi`, qui montrent aussitôt la nouvelle activité et le nouveau calcul.
 
 **Slack** : sans `SLACK_WEBHOOK_URL` dans `.env`, le notifieur est en **mode à blanc** et écrit le message dans ses logs.
 Pour un vrai canal, créer une application Slack avec un webhook entrant (https://api.slack.com/messaging/webhooks)
-et coller son adresse dans `.env`, puis relancer le notifieur.
+et coller son adresse dans `.env`, puis `docker compose up -d`. Les alertes d'échec partent dans le même canal.
 
 **Seule la saisie en direct est annoncée** : la simulation (`source = 'simulation'`) et toute activité commencée il y a
 plus de 2 jours ne créent pas d'événement. Le suivi tient en une requête :
@@ -116,20 +207,14 @@ docker compose exec postgres psql -U admin -d sport -c "SELECT id_activite, cree
 
 Messages mis de côté : `docker compose exec redpanda rpk topic consume activites.rejets --format '%h{%k=%v} | %v\n'`.
 
-Base créée avant le lot 3 : jouer une fois le script du flux, sans effacer les données (et ajouter
-`TEMPS_REEL_PASSWORD` dans `.env` avant `docker compose up -d`) :
-
-```powershell
-docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/04_temps_reel.sql
-```
-
 ## Tests
 
 ```powershell
 .venv\Scripts\python -m pytest
 ```
 
-La base doit tourner. Les tests annulent leur transaction : les données chargées restent intactes. Google Maps est
+La base doit tourner. Les tests annulent leur transaction (un seul écrit dans le suivi, puis efface ses lignes) :
+les données chargées restent intactes. Google Maps est
 remplacé par un faux client : aucun test n'envoie d'adresse. Le test des vrais fichiers est sauté s'ils sont absents.
 Redpanda n'est pas nécessaire : un faux producteur et un faux Slack local le remplacent.
 
@@ -138,11 +223,11 @@ Redpanda n'est pas nécessaire : un faux producteur et un faux Slack local le re
 | Rôle | Droits |
 |---|---|
 | `admin` | structure de la base et règles métier |
-| `pipeline` | écrit salariés, activités, résultats, anomalies et distances ; lit les règles |
-| `powerbi` | lit seulement les vues du schéma `bi` (sans nom, adresse, salaire ni prime individuelle) |
-| `temps_reel` | relais et notifieur : lit la table des événements et coche leurs dates d'envoi ; aucun accès au schéma `rh` |
+| `pipeline` | Kestra : écrit salariés, activités, résultats, anomalies, distances et suivi ; lit les règles sans pouvoir les changer |
+| `powerbi` | lit seulement les vues du schéma `bi`, suivi compris (sans nom, adresse, salaire ni prime individuelle) |
+| `temps_reel` | relais et notifieur : lit la table des événements, coche leurs dates d'envoi, note les rejets ; aucun accès au schéma `rh` |
 
-Ports, tous sur 127.0.0.1 : PostgreSQL 5433, Redpanda 19092. Arrêt : `docker compose down`. Les scripts `sql/` ne sont joués que sur une base vide : après les avoir modifiés,
-`docker compose down -v` **efface les données** et permet de repartir de zéro.
+Ports, tous sur 127.0.0.1 : PostgreSQL 5433, Redpanda 19092, Kestra 8085. Arrêt : `docker compose down`.
+`docker compose down -v` **efface les données**, activités en direct comprises, et permet de repartir de zéro.
 
 Les choix techniques sont expliqués dans [docs/decisions.md](docs/decisions.md).
