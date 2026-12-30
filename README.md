@@ -1,10 +1,10 @@
 # Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
-**État : les six lots sont faits.** Il reste à brancher Slack et Google Maps, et à ouvrir le rapport : [docs/a-finir.md](docs/a-finir.md).
+**État : les six lots sont faits.** Slack et Google Maps sont branchés. Il reste à ouvrir le rapport Power BI : [docs/a-finir.md](docs/a-finir.md).
 Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
-Les distances domicile-bureau attendent une clé Google Maps : sans elle, aucun trajet n'est validé et
-aucune prime n'est versée (68 trajets « à vérifier », 172 482,50 € de prime au maximum).
+Google Maps a mesuré les 68 trajets à pied ou à vélo : tous sont validés, pour 172 482,50 € de prime par an à 5 %.
+Sans clé Google Maps, aucun trajet n'est validé et la prime reste « en attente ».
 
 ## Architecture
 
@@ -13,8 +13,8 @@ flowchart LR
   F[Fichiers RH et sport] --> P[(PostgreSQL)]
   S[Simulateur 12 mois] --> P
   N[Nouvelle activité] --> P
-  G[Google Maps, clé à créer] -.-> P
-  P --> R[Redpanda] --> K[Slack, webhook à créer]
+  G[Google Maps] --> P
+  P --> R[Redpanda] --> K[Slack]
   P --> V[Vues bi, sans donnée nominative] --> B[Power BI, 4 pages]
   O[Kestra : charger, trajets, calculer] -->|chaque jour| P
   O --> T[Soda : 22 contrôles] --> P
@@ -179,13 +179,13 @@ l'avant et l'après :
 
 ```powershell
 .venv\Scripts\python -m sport.recalculer --taux 7
-# AVANT   2026-12-30   5.0%   versée 0.00   en attente 172,482.50   475 jours
-# APRÈS   2026-12-30   7.0%   versée 0.00   en attente 241,475.50   475 jours
+# AVANT   2026-12-30   5.0%   versée 172,482.50   en attente 0.00   475 jours
+# APRÈS   2026-12-30   7.0%   versée 241,475.50   en attente 0.00   475 jours
 .venv\Scripts\python -m sport.recalculer --taux 5      # remettre le taux
 ```
 
 Fichier source modifié : remplacer le fichier dans le dossier, puis `sport.recalculer` sans option (ou *Execute* dans Kestra).
-Le montant reste « en attente » tant que Google Maps n'a pas validé les trajets.
+Sans distance Google Maps, le montant resterait « en attente ».
 
 ## Temps réel : une nouvelle activité annoncée sur Slack
 

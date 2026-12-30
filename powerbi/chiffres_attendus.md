@@ -1,30 +1,30 @@
 # Chiffres attendus dans le rapport Power BI
 
-Calculés le 30/12/2026 à 12:09 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
+Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
 
 ## Coût des primes
 
 | Carte | Valeur |
 |---|---|
 | Taux de prime | 5,0 % |
-| Prime versée | 0,00 € |
-| Prime en attente | 172 482,50 € |
+| Prime versée | 172 482,50 € |
+| Prime en attente | 0,00 € |
 | Coût si tout est validé | 172 482,50 € |
-| Trajets à vérifier | 68 |
-| Dernier calcul | 30/12/2026 12:09 |
-| Trajets à vérifier par les RH (nombre de lignes) | 68 |
+| Trajets à vérifier | 0 |
+| Dernier calcul | 30/12/2026 15:04 |
+| Trajets à vérifier par les RH (nombre de lignes) | 0 |
 
 **Coût par département**
 
-- Finance · En attente · 59 439,00 €
-- Support · En attente · 42 043,00 €
-- Ventes · En attente · 36 697,00 €
-- Marketing · En attente · 24 529,50 €
-- R&D · En attente · 9 774,00 €
+- Finance · Versée · 59 439,00 €
+- Support · Versée · 42 043,00 €
+- Ventes · Versée · 36 697,00 €
+- Marketing · Versée · 24 529,50 €
+- R&D · Versée · 9 774,00 €
 
 **Coût à chaque date de calcul (versée, en attente)**
 
-- 30/12/2026 · 0,00 € · 172 000,00 €
+- 30/12/2026 · 172 000,00 € · 0,00 €
 
 ## Jours bien-être
 
@@ -103,9 +103,9 @@ Calculés le 30/12/2026 à 12:09 par `python -m sport.chiffres_attendus`, avec l
 | Échecs sur 7 jours | 0 |
 | Messages en attente | 0 |
 | Messages rejetés sur 7 jours | 0 |
-| Délai moyen vers Slack (s) | (vide) |
-| Dernier passage | 30/12/2026 12:09 |
+| Délai moyen vers Slack (s) | 0,4 |
+| Dernier passage | 30/12/2026 15:00 |
 
 **Passages d'étapes par jour**
 
-- 30/12/2026 · Réussie · 3
+- 30/12/2026 · Réussie · 20

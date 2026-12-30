@@ -178,7 +178,8 @@ def test_alerte_vers_un_faux_slack(faux_slack):  # noqa: F811
 
 
 def test_alerte_a_blanc_sans_webhook(monkeypatch):
-    for cle, valeur in {"FLUX": "pipeline", "TACHE": "charger", "SLACK_WEBHOOK_URL": "", "PYTHONUTF8": "1"}.items():
+    # Une espace et non du vide : Windows efface une variable vide, et le vrai webhook du .env serait relu.
+    for cle, valeur in {"FLUX": "pipeline", "TACHE": "charger", "SLACK_WEBHOOK_URL": " ", "PYTHONUTF8": "1"}.items():
         monkeypatch.setenv(cle, valeur)
     sortie = subprocess.run([sys.executable, "-m", "sport.alerter"], capture_output=True, encoding="utf-8", check=True)
     assert "[à blanc]" in sortie.stdout and "étape « charger »" in sortie.stdout
