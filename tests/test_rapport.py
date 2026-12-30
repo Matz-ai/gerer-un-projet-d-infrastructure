@@ -6,6 +6,7 @@ import psycopg
 import pytest
 
 from sport.calculer import calculer
+from sport.chiffres_attendus import EURO, ecrire_valeur, rediger
 from sport.recalculer import changer_taux
 
 JOUR = date(2026, 12, 23)
@@ -134,3 +135,12 @@ def test_powerbi_n_a_que_les_vues(conn, relation):
     conn.execute("SET LOCAL ROLE powerbi")
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         conn.execute(f"SELECT * FROM {relation}")
+
+
+def test_chiffres_attendus_avec_le_role_du_rapport(conn):
+    preparer(conn, {"A": 1, "B": 6})
+    conn.execute("SET LOCAL ROLE powerbi")
+    texte = rediger(conn, datetime(2026, 12, 23, 9))
+    vrai_total = sum(Decimal(30000 + 137 * n) for n in range(1, 8)) * Decimal("0.05")
+    assert f"| Prime versée | {ecrire_valeur(vrai_total, EURO)} |" in texte
+    assert "| Taux de prime | 5,0 % |" in texte and REGROUPES in texte

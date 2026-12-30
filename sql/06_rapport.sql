@@ -64,7 +64,9 @@ CREATE VIEW bi.cout_primes AS
 -- et la différence de deux totaux exacts donnerait sa prime.
 CREATE VIEW bi.historique_indicateurs AS
     WITH seuil AS (SELECT coalesce((SELECT valeur FROM rh.parametres WHERE cle = 'effectif_minimal'), 5) AS mini)
-    SELECT date_reference, taux_applique, nb_salaries, nb_primes,
+    SELECT date_reference,
+           CASE WHEN date_reference = max(date_reference) OVER () THEN 'oui' ELSE 'non' END AS dernier_calcul,
+           taux_applique, nb_salaries, nb_primes,
            CASE WHEN nb_primes = 0 OR nb_primes >= mini
                 THEN round(cout_primes, -3) END     AS cout_primes_arrondi,
            nb_a_verifier,
@@ -112,7 +114,8 @@ CREATE VIEW bi.suivi_etapes AS
            (debut AT TIME ZONE 'Europe/Paris')::date AS jour,
            floor(extract(epoch FROM now() - debut) / 86400)::integer AS age_jours,
            -- Un conteneur tué ne peut pas écrire son échec : sans fin au bout d'une heure, on le dit.
-           CASE WHEN etat = 'en_cours' AND debut < now() - interval '1 hour' THEN 'interrompue' ELSE etat END AS etat,
+           CASE WHEN etat = 'reussie' THEN 'Réussie' WHEN etat = 'echouee' THEN 'Échouée'
+                WHEN debut < now() - interval '1 hour' THEN 'Interrompue' ELSE 'En cours' END AS etat,
            lignes, round(extract(epoch FROM fin - debut), 1) AS duree_s
     FROM suivi.etapes;
 
