@@ -1,4 +1,4 @@
--- Lot 3 : chaque nouvelle activité réelle produit un événement, écrit dans la même transaction (« outbox »).
+-- Chaque nouvelle activité réelle produit un événement, écrit dans la même transaction (« outbox »).
 -- Le relais Python le pousse dans Redpanda, le notifieur l'envoie sur Slack.
 \getenv mdp_temps_reel TEMPS_REEL_PASSWORD
 

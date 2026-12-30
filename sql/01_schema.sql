@@ -10,7 +10,7 @@ CREATE TABLE rh.salaries (
     departement          text NOT NULL,
     salaire_brut_annuel  numeric(10, 2) NOT NULL CHECK (salaire_brut_annuel > 0),
     moyen_deplacement    text NOT NULL CHECK (moyen_deplacement IN ('marche', 'velo', 'transports', 'voiture')),
-    -- Vide = distance pas encore connue (Google Maps la remplira au lot 2).
+    -- Vide = distance pas encore connue (Google Maps la remplira).
     distance_domicile_km numeric(6, 2) CHECK (distance_domicile_km >= 0),
     sport_declare        text,
     -- Distingue le jeu fictif des vrais fichiers, pour pouvoir le purger.

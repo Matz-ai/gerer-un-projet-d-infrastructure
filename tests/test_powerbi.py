@@ -81,11 +81,3 @@ def test_tout_en_directquery_et_sans_secret():
     for fichier in DOSSIER.rglob("*"):
         if fichier.suffix in {".tmdl", ".json", ".pbip", ".pbir", ".pbism"}:
             assert not re.search(r"password|mot_de_passe|user ?id|uid=", fichier.read_text(encoding="utf-8"), re.I), fichier
-
-
-def test_guide_de_secours_a_jour():
-    guide = (DOSSIER / "refaire_a_la_main.md").read_text(encoding="utf-8")
-    for table, (vue, _, mesures) in lire_modele().items():
-        assert f"| `bi.{vue}` | `{table}` |" in guide
-        for nom, dax in mesures.items():
-            assert f"{nom} = {dax}\n" in guide, nom

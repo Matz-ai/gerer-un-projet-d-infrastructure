@@ -1,4 +1,4 @@
--- Lot 4 : suivi des exécutions, état du temps réel, historique des indicateurs.
+-- Suivi des exécutions, état du temps réel, historique des indicateurs.
 -- Peut être rejoué sur une base déjà remplie : rien n'est supprimé.
 CREATE SCHEMA IF NOT EXISTS suivi;
 

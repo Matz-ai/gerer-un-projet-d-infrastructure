@@ -19,7 +19,7 @@ MODELES = {
     "Yoga": ["Bravo {nom} ! {duree} de yoga, corps et esprit au top. 🧘",
              "Namasté {nom} : {duree} de yoga pour bien finir la journée. 🧘"],
 }
-# Sport inconnu (vrais fichiers du lot 2) ou distance manquante : une tournure neutre.
+# Sport inconnu ou distance manquante : une tournure neutre.
 AVEC_DISTANCE = "Bravo {nom} ! {distance} de {sport} en {duree}, continue comme ça ! 💪"
 SANS_DISTANCE = "Bravo {nom} ! {duree} de {sport} au compteur, continue comme ça ! 💪"
 

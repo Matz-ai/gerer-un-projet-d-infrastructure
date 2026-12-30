@@ -4,13 +4,11 @@ __pycache__/
 .pytest_cache/
 data/raw/*
 !data/raw/.gitkeep
-
-# Power BI : réglages et cache propres à un PC, rapport compilé, chiffres du jour
+data/fictif/fichiers/
 **/.pbi/
 *.pbix
-powerbi/chiffres_du_jour.md
 
-# Fichiers Excel fictifs (sport.fichiers_fictifs) et zip à déposer
-data/fictif/fichiers/
+# Reste sur mon poste
+soutenance/
+livrables/
 *.zip
-*.tmp

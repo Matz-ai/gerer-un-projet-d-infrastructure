@@ -63,7 +63,7 @@ def demarrer():
 def remettre_les_donnees():
     with connexion("admin") as conn:
         if conn.execute("SELECT to_regclass('bi.cout_primes')").fetchone()[0] is None:
-            raise ValueError("base trop ancienne : voir « Mettre à jour une base existante » dans README.md")
+            raise ValueError("base trop ancienne : rejouer les scripts manquants de sql/")
         repetitions = conn.execute("DELETE FROM sport.activites WHERE source = 'reel' AND commentaire = %s",
                                    (COMMENTAIRE,)).rowcount
         salaries, anomalies, retires = charger_dossier(conn)

@@ -1,5 +1,5 @@
--- Lot 2 : vrais fichiers RH et contrôle des trajets.
--- Écrit pour pouvoir être rejoué sur une base du lot 1 déjà remplie (IF NOT EXISTS, OR REPLACE).
+-- Vrais fichiers RH et contrôle des trajets.
+-- Écrit pour pouvoir être rejoué sur une base déjà remplie (IF NOT EXISTS, OR REPLACE).
 
 -- L'adresse sert uniquement à calculer la distance domicile-bureau ; elle reste dans le schéma rh.
 ALTER TABLE rh.salaries ADD COLUMN IF NOT EXISTS adresse text;

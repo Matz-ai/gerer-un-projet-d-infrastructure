@@ -1,4 +1,4 @@
--- Lot 5 : les vues lues par le rapport Power BI. Peut être rejoué sur une base déjà remplie.
+-- Les vues lues par le rapport Power BI. Peut être rejoué sur une base déjà remplie.
 -- Ni nom, ni adresse, ni salaire, ni prime individuelle. Heures de Paris sans fuseau : Power BI les lit telles quelles.
 
 -- En dessous de cet effectif, un montant de prime n'est jamais montré seul (prime / taux = salaire).

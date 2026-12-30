@@ -47,7 +47,7 @@ def simuler(salaries, date_reference, graine=GRAINE):
     activites = []
     for id_salarie, sport_declare in salaries:
         # Sans sport déclaré, aucune activité : en inventer donnerait des journées bien-être
-        # à des salariés qui n'ont rien déclaré. Une vraie activité (lot 3) reste possible.
+        # à des salariés qui n'ont rien déclaré. Une vraie activité reste possible.
         if not sport_declare:
             continue
         nb = hasard.randint(20, 150)
@@ -74,7 +74,7 @@ def simuler(salaries, date_reference, graine=GRAINE):
 
 
 def enregistrer(conn, activites):
-    # On remplace la simulation précédente, sans toucher aux activités réelles du lot 3.
+    # On remplace la simulation précédente, sans toucher aux activités réelles.
     conn.execute("DELETE FROM sport.activites WHERE source = 'simulation'")
     conn.cursor().executemany(
         """
