@@ -1,0 +1,389 @@
+cultureInfo fr-FR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "ecarts.id_salarie": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "id_salarie"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "N° salarié": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ecarts.departement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "departement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Département": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ecarts.mode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "mode"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mode déclaré": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ecarts.distance_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "distance_km"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Distance (km)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ecarts.distance_max_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "distance_max_km"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Maximum (km)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ecarts.motif": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Ecarts",
+			          "ConceptualProperty": "motif"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Motif": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.date_debut": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "date_debut"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Début": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.departement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "departement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Département": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.type_sport": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "type_sport"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sport": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.distance_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "distance_km"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Distance (km)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.duree_min": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "duree_min"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Durée (min)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pratique.origine": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Pratique",
+			          "ConceptualProperty": "origine"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Origine": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.debut": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "debut"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Début": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.flux": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "flux"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Flow": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.etape": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "etape"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Étape": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.etat": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "etat"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "État": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.lignes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "lignes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lignes traitées": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "etapes.duree_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Etapes",
+			          "ConceptualProperty": "duree_s"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Durée (s)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

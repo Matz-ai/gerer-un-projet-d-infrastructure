@@ -1,4 +1,11 @@
 /// Adresse de PostgreSQL. Le port est POSTGRES_PORT dans le fichier .env.
 expression Serveur = "127.0.0.1:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6662dc09-9600-4c01-90a1-7ee448d460d8
+
+	annotation PBI_ResultType = Text
 
 expression Base = "sport" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a62c8869-9392-4900-8df0-961f2ff66d77
+
+	annotation PBI_ResultType = Text
+

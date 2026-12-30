@@ -1,36 +1,46 @@
 /// Trajets domicile-travail à vérifier par les RH. Ni nom, ni adresse.
 table Ecarts
+	lineageTag: d017c688-a5a1-4a4a-bdc0-54cfa7efd43c
+
+	/// Titre du tableau : dit clairement quand il est vide parce que tout va bien.
+	measure 'Titre des écarts' = IF([Trajets à vérifier] = 0, "Trajets à vérifier : aucun, tous les trajets sont validés", "Trajets à vérifier par les RH : " & [Trajets à vérifier])
 
 	column id_salarie
 		dataType: int64
 		formatString: 0
+		lineageTag: 4bb125b5-122b-447f-8d72-495e161ef5ac
 		summarizeBy: none
 		sourceColumn: id_salarie
 
 	column departement
 		dataType: string
+		lineageTag: 53f38c0f-d822-405b-8790-f6b1d67e0565
 		summarizeBy: none
 		sourceColumn: departement
 
 	column mode
 		dataType: string
+		lineageTag: 36352931-07c9-4f24-9e51-f07e2038ade6
 		summarizeBy: none
 		sourceColumn: mode
 
 	column distance_km
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: 23b3ef1a-7d66-4865-8fc1-24eacbe80d1c
 		summarizeBy: none
 		sourceColumn: distance_km
 
 	column distance_max_km
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: 4acac688-9eda-4d80-9f5a-aed92b8c9c6e
 		summarizeBy: none
 		sourceColumn: distance_max_km
 
 	column motif
 		dataType: string
+		lineageTag: 9922a4bf-7ff1-4d05-84c8-3932c480f008
 		summarizeBy: none
 		sourceColumn: motif
 
@@ -42,3 +52,4 @@ table Ecarts
 				    Vue = Source{[Schema = "bi", Item = "ecarts_trajet"]}[Data]
 				in
 				    Vue
+

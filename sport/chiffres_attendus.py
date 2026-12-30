@@ -18,11 +18,12 @@ PAGES = [
                             FROM bi.cout_primes WHERE statut = 'Versée'""", EURO),
         ("Prime en attente", """SELECT CASE WHEN count(*) = 0 THEN 0 ELSE sum(montant) END
                                 FROM bi.cout_primes WHERE statut = 'En attente'""", EURO),
-        ("Coût si tout est validé", "SELECT CASE WHEN count(*) = count(montant) THEN sum(montant) END FROM bi.cout_primes",
-         EURO),
+        ("Salariés bénéficiaires", "SELECT coalesce(sum(nb_salaries), 0) FROM bi.cout_primes WHERE statut = 'Versée'", None),
         ("Trajets à vérifier", "SELECT coalesce(sum(nb_salaries), 0) FROM bi.cout_primes WHERE statut = 'En attente'", None),
         ("Dernier calcul", "SELECT max(calcule_le) FROM bi.historique_indicateurs", None),
         ("Coût par département", "SELECT departement, statut, montant FROM bi.cout_primes ORDER BY 2, 3 DESC", EURO),
+        ("Bénéficiaires par département",
+         "SELECT departement, nb_salaries FROM bi.cout_primes WHERE statut = 'Versée' ORDER BY 2 DESC, 1", None),
         ("Coût à chaque date de calcul (versée, en attente)",
          """SELECT date_reference, cout_primes_arrondi, cout_en_attente_arrondi
             FROM bi.historique_indicateurs ORDER BY 1""", EURO),
@@ -33,9 +34,12 @@ PAGES = [
         ("Bénéficiaires", "SELECT count(*) FROM bi.jours_bien_etre WHERE jours_bien_etre > 0", None),
         ("Part des salariés", """SELECT count(*) FILTER (WHERE jours_bien_etre > 0)::numeric / nullif(count(*), 0)
                                  FROM bi.jours_bien_etre""", POURCENT),
-        ("Proches du seuil", "SELECT count(*) FROM bi.jours_bien_etre WHERE seances_manquantes BETWEEN 1 AND 5", None),
+        ("À 1 à 5 activités du seuil", "SELECT count(*) FROM bi.jours_bien_etre WHERE seances_manquantes BETWEEN 1 AND 5", None),
         ("Jours accordés par département",
          "SELECT departement, sum(jours_bien_etre) FROM bi.jours_bien_etre GROUP BY 1 ORDER BY 2 DESC, 1", None),
+        ("Part des salariés qui y ont droit",
+         """SELECT departement, count(*) FILTER (WHERE jours_bien_etre > 0)::numeric / count(*)
+            FROM bi.jours_bien_etre GROUP BY 1 ORDER BY 2 DESC, 1""", POURCENT),
         ("Salariés par nombre d'activités",
          "SELECT tranche, count(*) FROM bi.jours_bien_etre GROUP BY tranche, ordre_tranche ORDER BY ordre_tranche", None),
     ]),

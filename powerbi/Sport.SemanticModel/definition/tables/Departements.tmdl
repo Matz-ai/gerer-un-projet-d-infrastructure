@@ -1,8 +1,10 @@
 /// Liste des départements : elle relie les pages « jours bien-être » et « pratique sportive ».
 table Departements
+	lineageTag: d4ea1e02-4f64-4f01-afed-8cc55e06d5ea
 
 	column departement
 		dataType: string
+		lineageTag: fd0cc9f4-f4ba-4b36-bd6f-2591dcedb117
 		summarizeBy: none
 		sourceColumn: departement
 
@@ -14,3 +16,4 @@ table Departements
 				    Vue = Source{[Schema = "bi", Item = "departements"]}[Data]
 				in
 				    Vue
+

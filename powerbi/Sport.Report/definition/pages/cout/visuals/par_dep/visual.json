@@ -3,9 +3,9 @@
   "name": "par_dep",
   "position": {
     "x": 16,
-    "y": 188,
+    "y": 190,
     "z": 7000,
-    "height": 250,
+    "height": 276,
     "width": 618,
     "tabOrder": 7000
   },
@@ -176,7 +176,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2a78d6'"
+                      "Value": "'#1f6fb2'"
                     }
                   }
                 }
@@ -217,7 +217,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#eb6834'"
+                      "Value": "'#e07b39'"
                     }
                   }
                 }

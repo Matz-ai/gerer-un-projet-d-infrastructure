@@ -3,8 +3,15 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Departements","Primes","Historique","Ecarts","JoursBienEtre","Pratique","Etapes","TempsReel","Serveur","Base"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Departements
 ref table Primes
@@ -15,5 +22,5 @@ ref table Pratique
 ref table Etapes
 ref table TempsReel
 
-ref expression Serveur
-ref expression Base
+ref cultureInfo fr-FR
+

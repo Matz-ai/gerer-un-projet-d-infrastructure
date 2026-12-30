@@ -1,55 +1,67 @@
 /// Coût du dernier calcul. Les départements de moins de 5 bénéficiaires sont déjà regroupés en base.
 table Primes
+	lineageTag: ae917dd0-c26d-4852-b977-ec511c680aa6
 
 	/// Vide (et non 0) si trop peu de bénéficiaires pour montrer un montant.
 	measure 'Prime versée' = IF([Primes versées] = 0, 0, CALCULATE(SUM(Primes[montant]), Primes[statut] = "Versée"))
 		formatString: #,##0.00 "€"
+		lineageTag: 3f9533b1-2711-4a48-b8f1-fa4b527c7ca2
 
 	/// Prime qui serait due si les RH validaient les trajets à vérifier.
 	measure 'Prime en attente' = IF([Trajets à vérifier] = 0, 0, CALCULATE(SUM(Primes[montant]), Primes[statut] = "En attente"))
 		formatString: #,##0.00 "€"
+		lineageTag: 9aca2724-e67c-450b-9951-fd089228bd49
 
 	/// Pour le graphique par département.
-	measure 'Coût' = SUM(Primes[montant])
+	measure Coût = SUM(Primes[montant])
 		formatString: #,##0 "€"
+		lineageTag: 508238ed-683d-4ea5-b0ae-fce152d12ae1
 
 	/// Versée + en attente. Vide si l'un des deux montants est caché.
 	measure 'Coût maximal' = IF(COUNTROWS(Primes) = COUNT(Primes[montant]), SUM(Primes[montant]))
 		formatString: #,##0.00 "€"
+		lineageTag: c2ee30a4-81ad-484b-a580-d84b7a25a8ea
 
 	/// Nombre de salariés qui touchent la prime.
 	measure 'Primes versées' = COALESCE(CALCULATE(SUM(Primes[nb_salaries]), Primes[statut] = "Versée"), 0)
 		formatString: #,##0
+		lineageTag: e90886fd-8917-40de-96d3-8a67b7979745
 
 	/// Nombre de salariés dont le trajet est à vérifier.
 	measure 'Trajets à vérifier' = COALESCE(CALCULATE(SUM(Primes[nb_salaries]), Primes[statut] = "En attente"), 0)
 		formatString: #,##0
+		lineageTag: addf9340-9934-462c-b85c-dde749601187
 
 	column date_reference
 		dataType: dateTime
 		formatString: dd/MM/yyyy
+		lineageTag: 2883a82f-cddc-45d0-9f57-b74ddc0f7da0
 		summarizeBy: none
 		sourceColumn: date_reference
 
 	column statut
 		dataType: string
+		lineageTag: 77f2033b-a14b-4492-abc8-1cefdd14c547
 		summarizeBy: none
 		sourceColumn: statut
 
 	column departement
 		dataType: string
+		lineageTag: c4df5222-c44d-423e-b0de-4a3ba9cf3f96
 		summarizeBy: none
 		sourceColumn: departement
 
 	column nb_salaries
 		dataType: int64
 		formatString: #,##0
+		lineageTag: b8879c25-5abe-45a2-9b1a-7fdb77717752
 		summarizeBy: none
 		sourceColumn: nb_salaries
 
 	column montant
 		dataType: double
 		formatString: #,##0.00 "€"
+		lineageTag: ab06d20f-ef2b-4f16-8548-28aef064d024
 		summarizeBy: none
 		sourceColumn: montant
 
@@ -61,3 +73,4 @@ table Primes
 				    Vue = Source{[Schema = "bi", Item = "cout_primes"]}[Data]
 				in
 				    Vue
+

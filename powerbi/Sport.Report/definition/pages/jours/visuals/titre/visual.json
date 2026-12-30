@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "titre",
   "position": {
-    "x": 16,
-    "y": 8,
+    "x": 0,
+    "y": 0,
     "z": 0,
-    "height": 62,
-    "width": 1248,
+    "height": 76,
+    "width": 1280,
     "tabOrder": 0
   },
   "visual": {
@@ -22,7 +22,9 @@
                     "value": "Jours bien-être",
                     "textStyle": {
                       "fontSize": "18pt",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "color": "#ffffff",
+                      "fontFamily": "Segoe UI Semibold"
                     }
                   }
                 ]
@@ -32,7 +34,9 @@
                   {
                     "value": "5 jours accordés à partir de 15 activités sur 12 mois (dernier calcul).",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "10pt",
+                      "color": "#c9d8e6",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -42,6 +46,72 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13293d'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

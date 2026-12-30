@@ -59,6 +59,12 @@ Versée (arrondie) = SUM(Historique[cout_primes_arrondi])
 En attente (arrondie) = SUM(Historique[cout_en_attente_arrondi])
 ```
 
+**Ecarts**
+
+```dax
+Titre des écarts = IF([Trajets à vérifier] = 0, "Trajets à vérifier : aucun, tous les trajets sont validés", "Trajets à vérifier par les RH : " & [Trajets à vérifier])
+```
+
 **JoursBienEtre**
 
 ```dax
@@ -106,10 +112,11 @@ Une carte = un visuel *Carte* avec une seule mesure. Pour chaque tableau, choisi
 
 | Visuel | Champs |
 |---|---|
-| 6 cartes | Taux de prime, Prime versée, Prime en attente, Coût maximal, Trajets à vérifier, Dernier calcul |
+| 6 cartes | Prime versée, Primes versées, Taux de prime, Prime en attente, Trajets à vérifier, Dernier calcul |
 | Barres empilées « Coût par département » | axe `Primes[departement]`, légende `Primes[statut]`, valeur Coût |
+| Barres « Bénéficiaires par département » | axe `Primes[departement]`, valeur Primes versées |
 | Colonnes empilées « Coût à chaque date de calcul » | axe `Historique[date_reference]`, valeurs Versée (arrondie) et En attente (arrondie) |
-| Tableau « Trajets à vérifier par les RH » | `Ecarts` : id_salarie, departement, mode, distance_km, distance_max_km, motif |
+| Tableau, titre = mesure Titre des écarts | `Ecarts` : id_salarie, departement, mode, distance_km, distance_max_km, motif |
 
 **Page 2, Jours bien-être**
 
@@ -118,6 +125,7 @@ Une carte = un visuel *Carte* avec une seule mesure. Pour chaque tableau, choisi
 | Segment, liste déroulante | `Departements[departement]` |
 | 4 cartes | Jours accordés, Bénéficiaires des jours, Part de bénéficiaires, Proches du seuil |
 | Barres « Jours accordés par département » | axe `Departements[departement]`, valeur Jours accordés |
+| Barres « Part des salariés qui y ont droit » | axe `Departements[departement]`, valeur Part de bénéficiaires |
 | Colonnes « Salariés par nombre d'activités » | axe `JoursBienEtre[tranche]`, valeur Salariés |
 
 **Page 3, Pratique sportive**
@@ -138,7 +146,7 @@ Une carte = un visuel *Carte* avec une seule mesure. Pour chaque tableau, choisi
 | Colonnes empilées « Passages d'étapes par jour » | axe `Etapes[jour]`, légende `Etapes[etat]`, valeur Passages |
 | Tableau « Détail des passages » | `Etapes` : debut, flux, etape, etat, lignes, duree_s ; tri par debut décroissant |
 
-Couleurs : versée `#2a78d6`, en attente `#eb6834` ; réussie `#0ca30c`, échouée `#d03b3b`, interrompue `#fab219`.
+Couleurs : bandeau `#13293d`, versée `#1f6fb2`, en attente `#e07b39` ; réussie `#2e9e5b`, échouée `#d03b3b`, interrompue `#f2b134`.
 
 ## 5. Vérifier
 

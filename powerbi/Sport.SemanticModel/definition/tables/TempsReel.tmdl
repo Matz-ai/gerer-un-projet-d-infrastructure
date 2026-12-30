@@ -1,56 +1,67 @@
 /// Une seule ligne : l'état du flux temps réel à l'instant de la lecture.
 table TempsReel
+	lineageTag: ad57f0db-cf70-409f-b6c6-7918d2b2f672
 
 	/// Pas encore dans Redpanda, ou pas encore envoyés à Slack.
 	measure 'Messages en attente' = SUM(TempsReel[attente_redpanda]) + SUM(TempsReel[attente_slack])
 		formatString: #,##0
+		lineageTag: 73a7a259-abdd-4b24-8be5-348f4d6a9258
 
 	measure 'Rejets sur 7 jours' = SUM(TempsReel[rejets_7j])
 		formatString: #,##0
+		lineageTag: ecb5b062-17a6-4342-a827-be2f0444b423
 
 	/// De la saisie à l'envoi du message, sur 7 jours. Vide s'il n'y a eu aucun envoi.
 	measure 'Délai moyen (s)' = MAX(TempsReel[delai_moyen_7j_s])
 		formatString: #,##0.0
+		lineageTag: 050e992a-3429-42a0-a252-f9472aa0a4a5
 
 	column attente_redpanda
 		dataType: int64
 		formatString: #,##0
+		lineageTag: fff3cafb-1ed5-4209-8a39-92cf83d7df4e
 		summarizeBy: none
 		sourceColumn: attente_redpanda
 
 	column attente_slack
 		dataType: int64
 		formatString: #,##0
+		lineageTag: b4fb1a8f-b374-4d3d-8e45-cf539a0db40c
 		summarizeBy: none
 		sourceColumn: attente_slack
 
 	column plus_ancienne_attente_s
 		dataType: double
 		formatString: #,##0
+		lineageTag: f901ac49-5059-40c9-afa8-196d080df1b7
 		summarizeBy: none
 		sourceColumn: plus_ancienne_attente_s
 
 	column delai_moyen_7j_s
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: 29c6f662-0c6f-40a4-93e1-4664cf701b3d
 		summarizeBy: none
 		sourceColumn: delai_moyen_7j_s
 
 	column delai_max_7j_s
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: f8ae44f0-ed0e-4386-ad35-0b7dfe0d7a62
 		summarizeBy: none
 		sourceColumn: delai_max_7j_s
 
 	column dernier_envoi
 		dataType: dateTime
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 4891eb4a-23b7-4011-93de-656b770529a1
 		summarizeBy: none
 		sourceColumn: dernier_envoi
 
 	column rejets_7j
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 17f113a1-1907-4794-a711-a706e9ddb824
 		summarizeBy: none
 		sourceColumn: rejets_7j
 
@@ -62,3 +73,4 @@ table TempsReel
 				    Vue = Source{[Schema = "bi", Item = "suivi_temps_reel"]}[Data]
 				in
 				    Vue
+

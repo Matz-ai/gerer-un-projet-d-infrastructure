@@ -1,47 +1,58 @@
 /// Une ligne par salarié au dernier calcul, sans identifiant.
 table JoursBienEtre
+	lineageTag: a0ea98b1-4eed-4e36-89cd-619505b1556d
 
 	measure 'Jours accordés' = SUM(JoursBienEtre[jours_bien_etre])
 		formatString: #,##0
+		lineageTag: c18ae9f5-e06d-437e-b2ac-0ebcf0f073ce
 
-	measure 'Salariés' = COUNTROWS(JoursBienEtre)
+	measure Salariés = COUNTROWS(JoursBienEtre)
 		formatString: #,##0
+		lineageTag: ebd5d4a6-95dc-4bb6-9c0a-9cbae26b0a14
 
 	measure 'Bénéficiaires des jours' = COALESCE(CALCULATE(COUNTROWS(JoursBienEtre), JoursBienEtre[jours_bien_etre] > 0), 0)
 		formatString: #,##0
+		lineageTag: 17f729ce-f2e0-4a45-9f15-c31f20ac7268
 
 	measure 'Part de bénéficiaires' = DIVIDE([Bénéficiaires des jours], [Salariés])
 		formatString: 0.0 %
+		lineageTag: 3829b012-d6c3-4c69-b480-83458039f4a2
 
 	/// Il leur manque 1 à 5 activités.
 	measure 'Proches du seuil' = COALESCE(CALCULATE(COUNTROWS(JoursBienEtre), JoursBienEtre[seances_manquantes] >= 1, JoursBienEtre[seances_manquantes] <= 5), 0)
 		formatString: #,##0
+		lineageTag: d0cb019f-c49e-409d-921b-a3f83a36f65a
 
 	column departement
 		dataType: string
+		lineageTag: e6886d9d-6788-4c59-af71-0d2a48c33738
 		summarizeBy: none
 		sourceColumn: departement
 
 	column nb_activites
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 2b704f5a-a663-40e4-ba8a-2d1df1b9f78c
 		summarizeBy: none
 		sourceColumn: nb_activites
 
 	column jours_bien_etre
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 5c48e661-a7c9-49aa-a739-a9fa314084b5
 		summarizeBy: none
 		sourceColumn: jours_bien_etre
 
 	column seances_manquantes
 		dataType: int64
 		formatString: #,##0
+		lineageTag: e782cfe0-745b-4a61-b0ef-68e9875e0ce7
 		summarizeBy: none
 		sourceColumn: seances_manquantes
 
 	column tranche
 		dataType: string
+		lineageTag: 78c58710-238f-4921-aa4e-5e817c2431b5
 		summarizeBy: none
 		sourceColumn: tranche
 		sortByColumn: ordre_tranche
@@ -50,6 +61,7 @@ table JoursBienEtre
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: 281d5bdf-cd60-4e8f-bec6-8d194f987085
 		summarizeBy: none
 		sourceColumn: ordre_tranche
 
@@ -61,3 +73,4 @@ table JoursBienEtre
 				    Vue = Source{[Schema = "bi", Item = "jours_bien_etre"]}[Data]
 				in
 				    Vue
+

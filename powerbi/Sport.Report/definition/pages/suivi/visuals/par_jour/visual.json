@@ -3,9 +3,9 @@
   "name": "par_jour",
   "position": {
     "x": 16,
-    "y": 188,
+    "y": 190,
     "z": 6000,
-    "height": 516,
+    "height": 514,
     "width": 410,
     "tabOrder": 6000
   },
@@ -104,6 +104,13 @@
                   "Value": "'Categorical'"
                 }
               }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "50L"
+                }
+              }
             }
           }
         }
@@ -183,7 +190,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0ca30c'"
+                      "Value": "'#2e9e5b'"
                     }
                   }
                 }
@@ -265,7 +272,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#fab219'"
+                      "Value": "'#f2b134'"
                     }
                   }
                 }

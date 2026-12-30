@@ -1,26 +1,33 @@
 /// Une ligne par activité sur 12 mois. Une nouvelle course apparaît dès l'actualisation.
 table Pratique
+	lineageTag: 4c854356-3744-4c26-af8a-3815bc70fa37
 
-	measure 'Activités' = COUNTROWS(Pratique)
+	measure Activités = COUNTROWS(Pratique)
 		formatString: #,##0
+		lineageTag: 2e71f49f-4da4-447d-9cba-d1c17b8e3183
 
 	measure Pratiquants = DISTINCTCOUNT(Pratique[id_salarie])
 		formatString: #,##0
+		lineageTag: 3c7a46c5-c79b-48aa-9869-fc80f31e31a4
 
 	measure 'Distance totale (km)' = SUM(Pratique[distance_km])
 		formatString: #,##0
+		lineageTag: 131cbd54-f56a-4a96-8bee-4e9311c6bd55
 
 	measure 'Heures de sport' = DIVIDE(SUM(Pratique[duree_min]), 60)
 		formatString: #,##0
+		lineageTag: 2eae855d-ac53-4d70-aeb7-721f50d2fc2f
 
 	/// Activités arrivées par le flux temps réel, par opposition à la simulation.
 	measure 'Saisies en direct' = COALESCE(CALCULATE(COUNTROWS(Pratique), Pratique[origine] = "Saisie en direct"), 0)
 		formatString: #,##0
+		lineageTag: 69c96198-4768-4afe-a0d3-db39b8b5413e
 
 	column id_activite
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: ad7896bd-0c2a-4b01-920c-bc359bae127e
 		summarizeBy: none
 		sourceColumn: id_activite
 
@@ -28,44 +35,52 @@ table Pratique
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: 909f702f-030d-4f7c-adec-acecbfedb258
 		summarizeBy: none
 		sourceColumn: id_salarie
 
 	column departement
 		dataType: string
+		lineageTag: 45361008-dfe0-4ea4-8ff0-8a0962e75914
 		summarizeBy: none
 		sourceColumn: departement
 
 	column date_debut
 		dataType: dateTime
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: a75493f1-76df-4d60-ac07-6d0e317e75c6
 		summarizeBy: none
 		sourceColumn: date_debut
 
 	column mois
 		dataType: string
+		lineageTag: 24ff4951-2f56-425a-a269-d51d4fd40922
 		summarizeBy: none
 		sourceColumn: mois
 
 	column type_sport
 		dataType: string
+		lineageTag: b33ab578-5405-4976-bc2f-e2077c256ac4
 		summarizeBy: none
 		sourceColumn: type_sport
 
 	column distance_km
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: 302b1d84-2745-498a-9203-113c928cb343
 		summarizeBy: none
 		sourceColumn: distance_km
 
 	column duree_min
 		dataType: double
 		formatString: #,##0
+		lineageTag: dbcf61b0-619b-429e-b37e-6761129826fe
 		summarizeBy: none
 		sourceColumn: duree_min
 
 	column origine
 		dataType: string
+		lineageTag: 4dd39eed-cf63-4540-9e81-7e077db29ead
 		summarizeBy: none
 		sourceColumn: origine
 
@@ -77,3 +92,4 @@ table Pratique
 				    Vue = Source{[Schema = "bi", Item = "pratique_sportive"]}[Data]
 				in
 				    Vue
+

@@ -1,6 +1,6 @@
 # Chiffres attendus dans le rapport Power BI
 
-Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
+Calculés le 30/12/2026 à 15:28 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
 
 ## Coût des primes
 
@@ -9,9 +9,9 @@ Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec l
 | Taux de prime | 5,0 % |
 | Prime versée | 172 482,50 € |
 | Prime en attente | 0,00 € |
-| Coût si tout est validé | 172 482,50 € |
+| Salariés bénéficiaires | 68 |
 | Trajets à vérifier | 0 |
-| Dernier calcul | 30/12/2026 15:04 |
+| Dernier calcul | 30/12/2026 15:27 |
 | Trajets à vérifier par les RH (nombre de lignes) | 0 |
 
 **Coût par département**
@@ -21,6 +21,14 @@ Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec l
 - Ventes · Versée · 36 697,00 €
 - Marketing · Versée · 24 529,50 €
 - R&D · Versée · 9 774,00 €
+
+**Bénéficiaires par département**
+
+- Finance · 23
+- Support · 15
+- Ventes · 15
+- Marketing · 10
+- R&D · 5
 
 **Coût à chaque date de calcul (versée, en attente)**
 
@@ -33,7 +41,7 @@ Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec l
 | Jours accordés | 475 |
 | Bénéficiaires | 95 |
 | Part des salariés | 59,0 % |
-| Proches du seuil | 0 |
+| À 1 à 5 activités du seuil | 0 |
 
 **Jours accordés par département**
 
@@ -42,6 +50,14 @@ Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec l
 - Support · 95
 - R&D · 75
 - Marketing · 65
+
+**Part des salariés qui y ont droit**
+
+- Finance · 64,3 %
+- Ventes · 63,6 %
+- R&D · 57,7 %
+- Support · 54,3 %
+- Marketing · 52,0 %
 
 **Salariés par nombre d'activités**
 
@@ -104,8 +120,8 @@ Calculés le 30/12/2026 à 15:04 par `python -m sport.chiffres_attendus`, avec l
 | Messages en attente | 0 |
 | Messages rejetés sur 7 jours | 0 |
 | Délai moyen vers Slack (s) | 0,4 |
-| Dernier passage | 30/12/2026 15:00 |
+| Dernier passage | 30/12/2026 15:15 |
 
 **Passages d'étapes par jour**
 
-- 30/12/2026 · Réussie · 20
+- 30/12/2026 · Réussie · 21

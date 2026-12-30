@@ -1,52 +1,63 @@
 /// Une ligne par passage d'étape du pipeline.
 table Etapes
+	lineageTag: 344ccf6d-f25c-4539-a6ad-6dc5c05d8b39
 
 	measure Passages = COUNTROWS(Etapes)
 		formatString: #,##0
+		lineageTag: 55fe0330-304e-4f04-86bf-4a54cd6c7988
 
 	measure 'Échecs sur 7 jours' = COALESCE(CALCULATE(COUNTROWS(Etapes), Etapes[etat] IN {"Échouée", "Interrompue"}, Etapes[age_jours] < 7), 0)
 		formatString: #,##0
+		lineageTag: 01ed3628-9380-484d-a87c-52ea6d12f179
 
 	/// Heure de Paris.
 	measure 'Dernier passage' = MAX(Etapes[debut])
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 88f18e52-7ef4-4b2e-85e6-f0d67d806ebf
 
 	column id
 		dataType: int64
 		formatString: 0
+		lineageTag: efbd59e9-797e-48ec-9447-0c7495041d40
 		summarizeBy: none
 		sourceColumn: id
 
 	column flux
 		dataType: string
+		lineageTag: ff70252c-722e-47a7-b61b-d691341f0b3b
 		summarizeBy: none
 		sourceColumn: flux
 
 	column execution
 		dataType: string
+		lineageTag: 84412a12-d794-4123-8724-e874ebc72ffe
 		summarizeBy: none
 		sourceColumn: execution
 
 	column etape
 		dataType: string
+		lineageTag: 51b73f78-3af7-410b-a8c1-689f6f67000a
 		summarizeBy: none
 		sourceColumn: etape
 
 	column debut
 		dataType: dateTime
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 8c57cfb7-df3d-4588-b7a5-77970642c55c
 		summarizeBy: none
 		sourceColumn: debut
 
 	column fin
 		dataType: dateTime
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: ba738f68-4192-467e-94ef-2c4e675d79c7
 		summarizeBy: none
 		sourceColumn: fin
 
 	column jour
 		dataType: dateTime
 		formatString: dd/MM/yyyy
+		lineageTag: ccf01dcb-ee5a-4f4e-93dd-422ee893c73f
 		summarizeBy: none
 		sourceColumn: jour
 
@@ -54,23 +65,27 @@ table Etapes
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: ef09c98b-edc3-49db-b672-c6a853bd5b43
 		summarizeBy: none
 		sourceColumn: age_jours
 
 	column etat
 		dataType: string
+		lineageTag: 750279e8-2c1f-46b3-b27f-36105e58529d
 		summarizeBy: none
 		sourceColumn: etat
 
 	column lignes
 		dataType: int64
 		formatString: #,##0
+		lineageTag: e04c16ef-ad43-46df-9074-0c5c4eb71879
 		summarizeBy: none
 		sourceColumn: lignes
 
 	column duree_s
 		dataType: double
 		formatString: #,##0.0
+		lineageTag: bfefa035-7ba4-4bdb-b12e-8492f7e1b7ee
 		summarizeBy: none
 		sourceColumn: duree_s
 
@@ -82,3 +97,4 @@ table Etapes
 				    Vue = Source{[Schema = "bi", Item = "suivi_etapes"]}[Data]
 				in
 				    Vue
+

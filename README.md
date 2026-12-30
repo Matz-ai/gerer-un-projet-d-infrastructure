@@ -1,7 +1,7 @@
 # Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
-**État : les six lots sont faits.** Slack et Google Maps sont branchés. Il reste à ouvrir le rapport Power BI : [docs/a-finir.md](docs/a-finir.md).
+**État : les six lots sont faits.** Slack, Google Maps et Power BI sont branchés. Reste la répétition : [docs/a-finir.md](docs/a-finir.md).
 Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
 Google Maps a mesuré les 68 trajets à pied ou à vélo : tous sont validés, pour 172 482,50 € de prime par an à 5 %.
 Sans clé Google Maps, aucun trajet n'est validé et la prime reste « en attente ».

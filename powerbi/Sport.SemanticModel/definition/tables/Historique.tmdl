@@ -1,77 +1,92 @@
 /// Une ligne par date de calcul. Montants arrondis au millier.
 table Historique
+	lineageTag: 6efb4503-8249-4d11-a6ff-3e84307d07dd
 
 	/// Taux du dernier calcul.
 	measure 'Taux de prime' = CALCULATE(MAX(Historique[taux_applique]), Historique[dernier_calcul] = "oui")
 		formatString: 0.0 %
+		lineageTag: 401b0a33-069c-4ebb-8e03-1e5a06f798ff
 
 	/// Heure de Paris.
 	measure 'Dernier calcul' = MAX(Historique[calcule_le])
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: abe96481-03d2-4494-a729-455a3924bd58
 
 	measure 'Versée (arrondie)' = SUM(Historique[cout_primes_arrondi])
 		formatString: #,##0 "€"
+		lineageTag: ee6d3023-5546-4fe3-9188-3ec9955309ad
 
 	measure 'En attente (arrondie)' = SUM(Historique[cout_en_attente_arrondi])
 		formatString: #,##0 "€"
+		lineageTag: 6e7e30b1-8cc9-4f35-b9dc-0cbdb7ccadf6
 
 	column date_reference
 		dataType: dateTime
 		formatString: dd/MM/yyyy
+		lineageTag: ae275fec-adfb-45d3-b300-2e70bd55bfa2
 		summarizeBy: none
 		sourceColumn: date_reference
 
 	column dernier_calcul
 		dataType: string
 		isHidden
+		lineageTag: 940b1d5c-d705-4372-90c9-041e72ad9c00
 		summarizeBy: none
 		sourceColumn: dernier_calcul
 
 	column taux_applique
 		dataType: double
 		formatString: 0.0 %
+		lineageTag: bbac1788-3205-4db7-832c-5e23b1cc0648
 		summarizeBy: none
 		sourceColumn: taux_applique
 
 	column nb_salaries
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 0796b153-cd91-4d3d-9a3c-5f7ea8361d90
 		summarizeBy: none
 		sourceColumn: nb_salaries
 
 	column nb_primes
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 4bcbee6d-f47d-4c17-a09d-055a90b83dee
 		summarizeBy: none
 		sourceColumn: nb_primes
 
 	column cout_primes_arrondi
 		dataType: double
 		formatString: #,##0 "€"
+		lineageTag: b768a246-5cb7-4808-a760-aedc3d4a7e63
 		summarizeBy: none
 		sourceColumn: cout_primes_arrondi
 
 	column nb_a_verifier
 		dataType: int64
 		formatString: #,##0
+		lineageTag: 381e669a-e3ef-46f7-819a-1e2fa52286db
 		summarizeBy: none
 		sourceColumn: nb_a_verifier
 
 	column cout_en_attente_arrondi
 		dataType: double
 		formatString: #,##0 "€"
+		lineageTag: 672d4bb0-961b-4a37-aaa4-8e602258aac0
 		summarizeBy: none
 		sourceColumn: cout_en_attente_arrondi
 
 	column jours_bien_etre
 		dataType: int64
 		formatString: #,##0
+		lineageTag: ac0c041b-b9f7-4186-bf8d-74c8552a6e12
 		summarizeBy: none
 		sourceColumn: jours_bien_etre
 
 	column calcule_le
 		dataType: dateTime
 		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 8b07976b-f679-4155-b6bb-deddb85e9ca6
 		summarizeBy: none
 		sourceColumn: calcule_le
 
@@ -83,3 +98,4 @@ table Historique
 				    Vue = Source{[Schema = "bi", Item = "historique_indicateurs"]}[Data]
 				in
 				    Vue
+
