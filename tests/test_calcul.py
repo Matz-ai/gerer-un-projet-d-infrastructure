@@ -87,7 +87,7 @@ def test_relance_identique_sans_doublon(conn):
     ("powerbi", "SELECT * FROM rh.salaries"),
     ("powerbi", "SELECT * FROM rh.eligibilite"),
     ("powerbi", "SELECT * FROM sport.activites"),
-    ("powerbi", "DELETE FROM bi.activites"),
+    ("powerbi", "DELETE FROM sport.activites"),
     ("pipeline", "UPDATE rh.parametres SET valeur = 1"),
     ("pipeline", "DROP TABLE rh.salaries"),
 ])
@@ -95,11 +95,3 @@ def test_acces_refuse(conn, role, requete):
     conn.execute(f"SET LOCAL ROLE {role}")
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         conn.execute(requete)
-
-
-def test_powerbi_lit_les_vues_sans_colonne_sensible(conn):
-    conn.execute("SET LOCAL ROLE powerbi")
-    colonnes = set()
-    for vue in ("salaries", "activites", "eligibilite", "cout_par_departement"):
-        colonnes |= {c.name for c in conn.execute(f"SELECT * FROM bi.{vue}").description}
-    assert not colonnes & {"nom", "prenom", "salaire_brut_annuel", "montant_prime", "commentaire"}

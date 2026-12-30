@@ -16,7 +16,7 @@ def conn():
     connexion_admin.cursor().executemany(
         "UPDATE rh.parametres SET valeur = %s WHERE cle = %s",
         [(0.05, "taux_prime"), (15, "seuil_activites"), (5, "jours_bien_etre"),
-         (15, "distance_max_marche_km"), (25, "distance_max_velo_km")],
+         (15, "distance_max_marche_km"), (25, "distance_max_velo_km"), (5, "effectif_minimal")],
     )
     yield connexion_admin
     connexion_admin.rollback()

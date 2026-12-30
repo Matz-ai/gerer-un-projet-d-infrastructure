@@ -24,7 +24,7 @@ def indicateurs(conn):
     """{date: (taux, prime versée, prime en attente, jours bien-être)}"""
     return {ligne[0]: ligne[1:] for ligne in conn.execute(
         """SELECT date_reference, taux_applique, cout_primes, cout_en_attente, jours_bien_etre
-           FROM bi.historique_indicateurs""")}
+           FROM rh.historique_indicateurs""")}
 
 
 def afficher(titre, resultats):
