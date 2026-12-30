@@ -57,7 +57,7 @@ def test_colonnes_inutiles_non_gardees():
     ([ligne_rh(1, **{"Date d'embauche": "2020-13-01"})], [ligne_sport(1)], [(1, "avertissement")]),
     ([ligne_rh(1, **{"Date d'embauche": datetime(2099, 1, 1)})], [ligne_sport(1)], [(1, "avertissement")]),
     ([ligne_rh(1, **{"Date de naissance": datetime(2015, 1, 1)})], [ligne_sport(1)], [(1, "avertissement")]),
-    ([ligne_rh(1, **{"Adresse du domicile": "1 rue de l'Exemple"})], [ligne_sport(1)], [(1, "avertissement")]),
+    ([ligne_rh(1, **{"Adresse du domicile": "Rue Inventée, Montpellier"})], [ligne_sport(1)], [(1, "avertissement")]),
     ([ligne_rh(1)], [ligne_sport(1, "Curling")], [(1, "avertissement")]),
 ])
 def test_anomalies_signalees(lignes_rh, lignes_sport, attendu):
