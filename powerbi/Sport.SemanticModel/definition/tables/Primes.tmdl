@@ -1,0 +1,63 @@
+/// Coût du dernier calcul. Les départements de moins de 5 bénéficiaires sont déjà regroupés en base.
+table Primes
+
+	/// Vide (et non 0) si trop peu de bénéficiaires pour montrer un montant.
+	measure 'Prime versée' = IF([Primes versées] = 0, 0, CALCULATE(SUM(Primes[montant]), Primes[statut] = "Versée"))
+		formatString: #,##0.00 "€"
+
+	/// Prime qui serait due si les RH validaient les trajets à vérifier.
+	measure 'Prime en attente' = IF([Trajets à vérifier] = 0, 0, CALCULATE(SUM(Primes[montant]), Primes[statut] = "En attente"))
+		formatString: #,##0.00 "€"
+
+	/// Pour le graphique par département.
+	measure 'Coût' = SUM(Primes[montant])
+		formatString: #,##0 "€"
+
+	/// Versée + en attente. Vide si l'un des deux montants est caché.
+	measure 'Coût maximal' = IF(COUNTROWS(Primes) = COUNT(Primes[montant]), SUM(Primes[montant]))
+		formatString: #,##0.00 "€"
+
+	/// Nombre de salariés qui touchent la prime.
+	measure 'Primes versées' = COALESCE(CALCULATE(SUM(Primes[nb_salaries]), Primes[statut] = "Versée"), 0)
+		formatString: #,##0
+
+	/// Nombre de salariés dont le trajet est à vérifier.
+	measure 'Trajets à vérifier' = COALESCE(CALCULATE(SUM(Primes[nb_salaries]), Primes[statut] = "En attente"), 0)
+		formatString: #,##0
+
+	column date_reference
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: date_reference
+
+	column statut
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statut
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	column nb_salaries
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: nb_salaries
+
+	column montant
+		dataType: double
+		formatString: #,##0.00 "€"
+		summarizeBy: none
+		sourceColumn: montant
+
+	partition Primes = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "cout_primes"]}[Data]
+				in
+				    Vue

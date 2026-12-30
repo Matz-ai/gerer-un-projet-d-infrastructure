@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dernieres",
+  "position": {
+    "x": 438,
+    "y": 420,
+    "z": 9000,
+    "height": 284,
+    "width": 826,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "date_debut"
+                }
+              },
+              "queryRef": "Pratique.date_debut",
+              "nativeQueryRef": "Début",
+              "displayName": "Début"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "departement"
+                }
+              },
+              "queryRef": "Pratique.departement",
+              "nativeQueryRef": "Département",
+              "displayName": "Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "type_sport"
+                }
+              },
+              "queryRef": "Pratique.type_sport",
+              "nativeQueryRef": "Sport",
+              "displayName": "Sport"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "distance_km"
+                }
+              },
+              "queryRef": "Pratique.distance_km",
+              "nativeQueryRef": "Distance (km)",
+              "displayName": "Distance (km)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "duree_min"
+                }
+              },
+              "queryRef": "Pratique.duree_min",
+              "nativeQueryRef": "Durée (min)",
+              "displayName": "Durée (min)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "origine"
+                }
+              },
+              "queryRef": "Pratique.origine",
+              "nativeQueryRef": "Origine",
+              "displayName": "Origine"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pratique"
+                  }
+                },
+                "Property": "date_debut"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dernières activités'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

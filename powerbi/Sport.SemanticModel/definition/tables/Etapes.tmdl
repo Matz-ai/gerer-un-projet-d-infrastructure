@@ -1,0 +1,84 @@
+/// Une ligne par passage d'étape du pipeline.
+table Etapes
+
+	measure Passages = COUNTROWS(Etapes)
+		formatString: #,##0
+
+	measure 'Échecs sur 7 jours' = COALESCE(CALCULATE(COUNTROWS(Etapes), Etapes[etat] IN {"Échouée", "Interrompue"}, Etapes[age_jours] < 7), 0)
+		formatString: #,##0
+
+	/// Heure de Paris.
+	measure 'Dernier passage' = MAX(Etapes[debut])
+		formatString: dd/MM/yyyy HH:mm
+
+	column id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id
+
+	column flux
+		dataType: string
+		summarizeBy: none
+		sourceColumn: flux
+
+	column execution
+		dataType: string
+		summarizeBy: none
+		sourceColumn: execution
+
+	column etape
+		dataType: string
+		summarizeBy: none
+		sourceColumn: etape
+
+	column debut
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		summarizeBy: none
+		sourceColumn: debut
+
+	column fin
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		summarizeBy: none
+		sourceColumn: fin
+
+	column jour
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: jour
+
+	column age_jours
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: age_jours
+
+	column etat
+		dataType: string
+		summarizeBy: none
+		sourceColumn: etat
+
+	column lignes
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: lignes
+
+	column duree_s
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: duree_s
+
+	partition Etapes = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "suivi_etapes"]}[Data]
+				in
+				    Vue

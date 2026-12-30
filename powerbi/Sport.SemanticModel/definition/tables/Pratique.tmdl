@@ -1,0 +1,79 @@
+/// Une ligne par activité sur 12 mois. Une nouvelle course apparaît dès l'actualisation.
+table Pratique
+
+	measure 'Activités' = COUNTROWS(Pratique)
+		formatString: #,##0
+
+	measure Pratiquants = DISTINCTCOUNT(Pratique[id_salarie])
+		formatString: #,##0
+
+	measure 'Distance totale (km)' = SUM(Pratique[distance_km])
+		formatString: #,##0
+
+	measure 'Heures de sport' = DIVIDE(SUM(Pratique[duree_min]), 60)
+		formatString: #,##0
+
+	/// Activités arrivées par le flux temps réel, par opposition à la simulation.
+	measure 'Saisies en direct' = COALESCE(CALCULATE(COUNTROWS(Pratique), Pratique[origine] = "Saisie en direct"), 0)
+		formatString: #,##0
+
+	column id_activite
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_activite
+
+	column id_salarie
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_salarie
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	column date_debut
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		summarizeBy: none
+		sourceColumn: date_debut
+
+	column mois
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mois
+
+	column type_sport
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type_sport
+
+	column distance_km
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: distance_km
+
+	column duree_min
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: duree_min
+
+	column origine
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origine
+
+	partition Pratique = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "pratique_sportive"]}[Data]
+				in
+				    Vue

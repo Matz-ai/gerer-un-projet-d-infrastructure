@@ -1,0 +1,85 @@
+/// Une ligne par date de calcul. Montants arrondis au millier.
+table Historique
+
+	/// Taux du dernier calcul.
+	measure 'Taux de prime' = CALCULATE(MAX(Historique[taux_applique]), Historique[dernier_calcul] = "oui")
+		formatString: 0.0 %
+
+	/// Heure de Paris.
+	measure 'Dernier calcul' = MAX(Historique[calcule_le])
+		formatString: dd/MM/yyyy HH:mm
+
+	measure 'Versée (arrondie)' = SUM(Historique[cout_primes_arrondi])
+		formatString: #,##0 "€"
+
+	measure 'En attente (arrondie)' = SUM(Historique[cout_en_attente_arrondi])
+		formatString: #,##0 "€"
+
+	column date_reference
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: date_reference
+
+	column dernier_calcul
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: dernier_calcul
+
+	column taux_applique
+		dataType: double
+		formatString: 0.0 %
+		summarizeBy: none
+		sourceColumn: taux_applique
+
+	column nb_salaries
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: nb_salaries
+
+	column nb_primes
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: nb_primes
+
+	column cout_primes_arrondi
+		dataType: double
+		formatString: #,##0 "€"
+		summarizeBy: none
+		sourceColumn: cout_primes_arrondi
+
+	column nb_a_verifier
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: nb_a_verifier
+
+	column cout_en_attente_arrondi
+		dataType: double
+		formatString: #,##0 "€"
+		summarizeBy: none
+		sourceColumn: cout_en_attente_arrondi
+
+	column jours_bien_etre
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: jours_bien_etre
+
+	column calcule_le
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		summarizeBy: none
+		sourceColumn: calcule_le
+
+	partition Historique = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "historique_indicateurs"]}[Data]
+				in
+				    Vue

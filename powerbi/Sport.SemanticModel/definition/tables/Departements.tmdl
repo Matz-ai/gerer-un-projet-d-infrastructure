@@ -1,0 +1,16 @@
+/// Liste des départements : elle relie les pages « jours bien-être » et « pratique sportive ».
+table Departements
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	partition Departements = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "departements"]}[Data]
+				in
+				    Vue

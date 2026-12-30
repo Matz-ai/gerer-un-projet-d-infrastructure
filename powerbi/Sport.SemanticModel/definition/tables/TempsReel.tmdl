@@ -1,0 +1,64 @@
+/// Une seule ligne : l'état du flux temps réel à l'instant de la lecture.
+table TempsReel
+
+	/// Pas encore dans Redpanda, ou pas encore envoyés à Slack.
+	measure 'Messages en attente' = SUM(TempsReel[attente_redpanda]) + SUM(TempsReel[attente_slack])
+		formatString: #,##0
+
+	measure 'Rejets sur 7 jours' = SUM(TempsReel[rejets_7j])
+		formatString: #,##0
+
+	/// De la saisie à l'envoi du message, sur 7 jours. Vide s'il n'y a eu aucun envoi.
+	measure 'Délai moyen (s)' = MAX(TempsReel[delai_moyen_7j_s])
+		formatString: #,##0.0
+
+	column attente_redpanda
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: attente_redpanda
+
+	column attente_slack
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: attente_slack
+
+	column plus_ancienne_attente_s
+		dataType: double
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: plus_ancienne_attente_s
+
+	column delai_moyen_7j_s
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: delai_moyen_7j_s
+
+	column delai_max_7j_s
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: delai_max_7j_s
+
+	column dernier_envoi
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		summarizeBy: none
+		sourceColumn: dernier_envoi
+
+	column rejets_7j
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: rejets_7j
+
+	partition TempsReel = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "suivi_temps_reel"]}[Data]
+				in
+				    Vue
