@@ -43,8 +43,9 @@ def verifier_env():
     if not (RACINE / ".env").exists():
         raise ValueError("fichier .env absent : voir « Installation » dans README.md")
     env = lire(".env")
+    # Vide dans l'exemple (Slack, Google, dossier des fichiers) = facultatif : son absence ne bloque pas la démo.
     a_remplir = [cle for cle, exemple in lire(".env.example").items()
-                 if cle not in env or (exemple == "a_remplacer" and env[cle].strip() in ("", "a_remplacer"))]
+                 if exemple.strip() and env.get(cle, "").strip() in ("", "a_remplacer")]
     if a_remplir:
         raise ValueError(f"variables à remplir dans .env : {', '.join(a_remplir)}")
     return "toutes les variables sont remplies"
