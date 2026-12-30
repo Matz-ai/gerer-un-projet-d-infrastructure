@@ -33,22 +33,28 @@ def afficher(titre, resultats):
         print(f"  {jour!s:<12}{taux * 100:>6.1f}%{versee:>16,.2f}{attente:>18,.2f}{jours:>7}")
 
 
+def tout_recalculer(taux=None):
+    """Renvoie (avant, après, nombre de résultats), ou None si les fichiers sont refusés."""
+    # Changer une règle métier demande le rôle admin ; sinon le rôle limité du pipeline suffit.
+    # Une seule transaction : fichiers, taux et résultats changent ensemble, ou rien ne change.
+    with connexion("pipeline" if taux is None else "admin") as conn:
+        avant = indicateurs(conn)
+        _, _, retires = charger_dossier(conn)
+        if retires is None:
+            return None
+        if taux is not None:
+            changer_taux(conn, taux)
+        nb = recalculer(conn, date.today())
+        return avant, indicateurs(conn), nb
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--taux", type=float, help="nouveau taux de prime en %% (7 = 7 %%)")
-    args = parser.parse_args()
-    # Changer une règle métier demande le rôle admin ; sinon le rôle limité du pipeline suffit.
-    # Une seule transaction : fichiers, taux et résultats changent ensemble, ou rien ne change.
-    with connexion("pipeline" if args.taux is None else "admin") as conn:
-        avant = indicateurs(conn)
-        _, _, retires = charger_dossier(conn)
-        if retires is not None:
-            if args.taux is not None:
-                changer_taux(conn, args.taux)
-            nb = recalculer(conn, date.today())
-            apres = indicateurs(conn)
-    if retires is None:
+    resultat = tout_recalculer(parser.parse_args().taux)
+    if resultat is None:
         raise SystemExit("Fichiers refusés, rien n'a changé : voir rh.anomalies_chargement.")
+    avant, apres, nb = resultat
     afficher("AVANT", avant)
     afficher("APRÈS", apres)
     print(f"{nb} résultats recalculés sur {len(apres)} date(s).")

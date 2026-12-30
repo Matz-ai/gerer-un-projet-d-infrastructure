@@ -1,7 +1,8 @@
 # Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
-**État : lots 1 à 5.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
+**État : les six lots sont faits.** Il reste à brancher Slack et Google Maps, et à ouvrir le rapport : [docs/a-finir.md](docs/a-finir.md).
+Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
 Les distances domicile-bureau attendent une clé Google Maps : sans elle, aucun trajet n'est validé et
 aucune prime n'est versée (68 trajets « à vérifier », 172 482,50 € de prime au maximum).
 
@@ -34,6 +35,14 @@ python -m venv .venv
 Les fichiers reçus (`donnees_rh.xlsx`, `donnees_sportives.xlsx`) vont dans `data/raw/`, ou dans le dossier indiqué
 par `DOSSIER_DONNEES` dans `.env`. Ils ne sont jamais versionnés.
 
+**Sans ces fichiers**, 120 salariés fictifs au même format permettent de tout essayer. Écrire
+`DOSSIER_DONNEES=./data/fictif/fichiers` dans `.env`, puis lancer :
+
+```powershell
+.venv\Scripts\python -m sport.fichiers_fictifs
+docker compose up -d --wait          # Kestra lit aussi le nouveau dossier
+```
+
 ### Mettre à jour une base existante
 
 Les scripts `sql/` ne sont joués seuls que sur une base vide. Sur une base déjà remplie, ce bloc cherche ceux qui
@@ -52,6 +61,14 @@ docker compose up -d --wait
 ```
 
 ## Premier lancement
+
+Tout en une commande, qui vérifie aussi chaque service et finit par « PRÊT » :
+
+```powershell
+.venv\Scripts\python -m sport.demo preparer
+```
+
+Ou étape par étape :
 
 ```powershell
 .venv\Scripts\python -m sport.charger_fichiers   # vrais fichiers, après contrôles
@@ -246,6 +263,25 @@ La base doit tourner. Les tests annulent leur transaction (un seul écrit dans l
 les données chargées restent intactes. Google Maps est
 remplacé par un faux client : aucun test n'envoie d'adresse. Le test des vrais fichiers est sauté s'ils sont absents.
 Redpanda n'est pas nécessaire : un faux producteur et un faux Slack local le remplacent.
+
+## Soutenance
+
+```powershell
+.venv\Scripts\python -m sport.demo preparer    # point de départ : taux à 5 %, courses de répétition retirées
+.venv\Scripts\python -m sport.demo course      # une course, puis son message
+.venv\Scripts\python -m sport.demo remettre    # taux remis à 5 %
+.venv\Scripts\python -m sport.livrer           # contrôle les trois livrables et crée le zip à déposer
+```
+
+`sport.livrer` refuse s'il manque un livrable, si le support a encore un « À COMPLÉTER », ou si un fichier de données ou un
+`.env` se trouve dans `livrables/`.
+
+| Document | Contenu |
+|---|---|
+| [docs/demo.md](docs/demo.md) | script minuté de la démo |
+| [docs/plan-b.md](docs/plan-b.md) | captures à montrer si la démo casse |
+| [docs/questions.md](docs/questions.md) | questions probables et réponses courtes |
+| [docs/a-finir.md](docs/a-finir.md) | ce qu'il reste à faire avant le dépôt |
 
 ## Accès
 

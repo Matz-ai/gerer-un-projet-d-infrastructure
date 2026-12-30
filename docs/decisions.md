@@ -209,9 +209,23 @@ Choix : modèle et pages relus et testés comme du code ; pytest vérifie que ch
 Choix : mêmes vues et même rôle que le rapport, mais un autre calcul ; un écart signale une erreur de mesure ou de filtre.
 Écarté : vérifier à l'œil que « ça a l'air juste ».
 
+## Lot 6 : soutenance
+
+**Une commande pour préparer la démo**
+Choix : `sport.demo preparer` remet le même point de départ et compare les chiffres à ceux du support.
+Écarté : une liste d'étapes à la main, où l'on oublie une course de répétition ou un taux à 7 %.
+
+**Captures avec des salariés fictifs**
+Choix : 120 salariés inventés, au format des vrais fichiers. Le dépôt est public.
+Écarté : flouter de vraies captures, où un nom peut échapper.
+
+**Un zip qui refuse**
+Choix : seuls les trois fichiers de la consigne entrent dans le zip, et tout fichier inattendu bloque.
+Écarté : zipper le dossier entier, au risque d'y laisser des données RH.
+
 ## Scalabilité : que se passe-t-il si le volume grandit ?
 
-**Volume actuel.** 161 salariés, 8 806 activités, un pipeline d'environ 2 s. Un seul serveur suffit largement.
+**Volume actuel.** 161 salariés, 8 786 activités, un pipeline d'environ 2 s. Un seul serveur suffit largement.
 
 **Dix fois plus de salariés.** Rien à changer dans l'architecture : le calcul est une requête SQL dans la base. Il faut relever
 le plafond du contrôle de volumétrie (1000 salariés). Le premier frein est Google Maps (coût et quota), déjà limité par le cache.

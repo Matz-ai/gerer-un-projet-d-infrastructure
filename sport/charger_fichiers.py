@@ -45,7 +45,7 @@ def lire_excel(chemin):
 
 
 def entier(valeur):
-    """Excel renvoie 59019.0 : on accepte un nombre entier, rien d'autre."""
+    """Excel renvoie 12345.0 : on accepte un nombre entier, rien d'autre."""
     if isinstance(valeur, (int, float)) and float(valeur).is_integer():
         return int(valeur)
     if isinstance(valeur, str) and valeur.strip().isdigit():
