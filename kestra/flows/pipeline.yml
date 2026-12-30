@@ -1,0 +1,86 @@
+id: pipeline
+namespace: sport
+description: |
+  Fichiers RH et sport, distances, primes et jours bien-être (historique compris), puis tests de données.
+  Le simulateur n'est volontairement PAS ici : il se lance à la main, une fois. Ce flow n'efface aucune activité.
+
+# Deux exécutions en même temps écriraient les mêmes résultats : la seconde attend.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+
+triggers:
+  - id: chaque_matin
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 6 * * *"
+    timezone: Europe/Paris
+    # Ordinateur éteint plusieurs jours : une seule exécution de rattrapage suffit, elle recalcule tout.
+    recoverMissedSchedules: LAST
+
+tasks:
+  - id: charger
+    type: io.kestra.plugin.scripts.shell.Commands
+    # Process : la commande tourne dans le conteneur Kestra, qui n'a donc pas besoin d'accéder à Docker.
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT10M
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+    # Relance automatique : une base qui redémarre ou un réseau coupé se règlent souvent seuls en une minute.
+    retry:
+      type: constant
+      interval: PT20S
+      maxAttempts: 3
+    commands: ["python -m sport.etape charger"]
+
+  - id: trajets
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT10M
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+    retry:
+      type: constant
+      interval: PT20S
+      maxAttempts: 3
+    commands: ["python -m sport.etape trajets"]
+
+  - id: calculer
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT10M
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+    retry:
+      type: constant
+      interval: PT20S
+      maxAttempts: 3
+    commands: ["python -m sport.etape calculer"]
+
+  # Pas de relance : réessayer ne corrige pas une donnée fausse.
+  - id: controler
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    timeout: PT10M
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+    commands: ["python -m sport.etape controler"]
+
+errors:
+  - id: alerter
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    env:
+      FLUX: "{{ flow.id }}"
+      EXECUTION: "{{ execution.id }}"
+      TACHE: "{{ tasksWithState('failed')[0].taskId }}"
+      LIEN: "{{ envs.lien_kestra }}/ui/main/executions/{{ flow.namespace }}/{{ flow.id }}/{{ execution.id }}"
+    commands: ["python -m sport.alerter"]

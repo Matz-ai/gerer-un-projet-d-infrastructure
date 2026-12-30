@@ -1,4 +1,5 @@
 """Charge les vrais fichiers RH et sportifs, après contrôles. Une anomalie bloquante arrête le chargement."""
+import argparse
 import os
 import re
 from datetime import date, datetime
@@ -174,10 +175,35 @@ def charger(conn, salaries, anomalies):
     return retires
 
 
-if __name__ == "__main__":
+def departs_a_confirmer(conn, salaries):
+    """Retirer un salarié efface ses activités. Une activité saisie en direct n'existe nulle part ailleurs :
+    un fichier tronqué ne doit pas la faire disparaître sans qu'une personne ait confirmé le départ."""
+    lignes = conn.execute(
+        """SELECT s.id_salarie, count(*) FROM sport.activites a JOIN rh.salaries s USING (id_salarie)
+           WHERE a.source = 'reel' AND s.source = 'officiel' AND s.id_salarie <> ALL(%s)
+           GROUP BY s.id_salarie ORDER BY s.id_salarie""",
+        ([s["id_salarie"] for s in salaries],),
+    ).fetchall()
+    return [{"fichier": FICHIER_RH, "ligne": None, "id_salarie": id_salarie, "gravite": "bloquante",
+             "message": f"absent du fichier mais {nb} activité(s) saisie(s) en direct : confirmer avec --retirer-partis"}
+            for id_salarie, nb in lignes]
+
+
+def charger_dossier(conn, retirer_partis=False):
+    """Lit, contrôle et charge les fichiers reçus. Renvoie (salariés, anomalies, retirés ou None si refusé)."""
     salaries, anomalies = controler(lire_excel(dossier() / FICHIER_RH), lire_excel(dossier() / FICHIER_SPORT))
+    if not retirer_partis:
+        anomalies += departs_a_confirmer(conn, salaries)
+    return salaries, anomalies, charger(conn, salaries, anomalies)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--retirer-partis", action="store_true",
+                        help="confirme le départ des salariés absents du fichier : leurs activités sont effacées")
+    args = parser.parse_args()
     with connexion() as conn:  # valide à la sortie, y compris la liste des anomalies d'un chargement refusé
-        retires = charger(conn, salaries, anomalies)
+        salaries, anomalies, retires = charger_dossier(conn, args.retirer_partis)
     for a in anomalies:
         print(f"[{a['gravite']}] {a['fichier']} ligne {a['ligne']}, salarié {a['id_salarie']} : {a['message']}")
     if retires is None:

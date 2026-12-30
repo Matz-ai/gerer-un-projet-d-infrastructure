@@ -11,6 +11,7 @@ from confluent_kafka import Consumer, Producer, TopicPartition
 from sport.base import connexion
 from sport.messages import lire_evenement, rediger
 from sport.redpanda import SERVEUR, TOPIC, TOPIC_REJETS, creer_topics
+from sport.suivi import resume
 
 log = logging.getLogger("notifieur")
 
@@ -38,6 +39,8 @@ def traiter(brut, conn, producteur, url):
         producteur.produce(TOPIC_REJETS, value=brut, headers={"erreur": str(erreur)})
         if producteur.flush(10):
             raise RuntimeError("Redpanda n'a pas confirmé la mise de côté")
+        # Compté en base pour la surveillance, avec la raison seulement : le contenu peut citer un nom.
+        conn.execute("INSERT INTO suivi.rejets (raison) VALUES (%s)", (resume(erreur),))
         log.warning("Message mis de côté (%s)", erreur)
         return "rejeté"
     if ligne[0] is not None:

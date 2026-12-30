@@ -1,0 +1,42 @@
+# Résultats : ce que les RH et Power BI vont lire.
+dataset: base/sport/rh/eligibilite
+checks:
+  - duplicate:
+      name: un seul résultat par salarié et par date
+      columns: [id_salarie, date_reference]
+  - failed_rows:
+      name: chaque salarié a un résultat au dernier calcul
+      qualifier: complet
+      query: |
+        SELECT s.id_salarie FROM rh.salaries s
+        WHERE NOT EXISTS (SELECT 1 FROM rh.eligibilite e WHERE e.id_salarie = s.id_salarie
+                          AND e.date_reference = (SELECT max(date_reference) FROM rh.eligibilite))
+  - failed_rows:
+      name: prime versée seulement si le trajet est validé
+      qualifier: prime
+      expression: (statut_prime <> 'accordee' AND montant_prime > 0) OR (statut_prime <> 'a_verifier' AND montant_en_attente > 0)
+  - failed_rows:
+      # Prouve que tout l'historique a été recalculé après un changement de taux.
+      name: taux appliqué égal au taux en vigueur
+      qualifier: taux
+      query: |
+        SELECT id_salarie, date_reference FROM rh.eligibilite
+        WHERE taux_applique <> (SELECT valeur FROM rh.parametres WHERE cle = 'taux_prime')
+columns:
+  - name: id_salarie
+    checks:
+      - invalid:
+          name: salarié connu du fichier RH
+          valid_reference_data:
+            dataset: base/sport/rh/salaries
+            column: id_salarie
+  - name: montant_prime
+    checks:
+      - invalid:
+          name: prime non négative
+          valid_min: 0
+  - name: nb_activites
+    checks:
+      - invalid:
+          name: nombre d'activités non négatif
+          valid_min: 0

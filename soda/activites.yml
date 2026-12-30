@@ -1,0 +1,40 @@
+# Activités : simulées ou saisies en direct. C'est leur nombre qui donne les journées bien-être.
+dataset: base/sport/sport/activites
+checks:
+  - row_count:
+      name: au moins 1000 activités
+      threshold:
+        must_be_greater_than_or_equal: 1000
+  # Deux fois la même séance ferait franchir le seuil de 15 activités à tort.
+  - duplicate:
+      name: pas deux activités au même moment pour un salarié
+      columns: [id_salarie, date_debut]
+  - failed_rows:
+      name: fin après le début, en 24 h au plus
+      qualifier: duree
+      expression: date_fin <= date_debut OR date_fin > date_debut + interval '24 hours'
+  - failed_rows:
+      # Les dates sont à l'heure de Paris, le serveur est en UTC : sans conversion, une séance de ce matin serait « future ».
+      name: aucune activité dans le futur
+      qualifier: futur
+      expression: date_fin > (now() AT TIME ZONE 'Europe/Paris') + interval '5 minutes'
+  - failed_rows:
+      name: vitesse plausible (100 km/h au plus)
+      qualifier: vitesse
+      expression: distance_m / 1000.0 > 100 * extract(epoch FROM date_fin - date_debut) / 3600
+columns:
+  - name: id_salarie
+    checks:
+      - missing:
+          name: salarié présent
+      - invalid:
+          name: salarié connu du fichier RH
+          valid_reference_data:
+            dataset: base/sport/rh/salaries
+            column: id_salarie
+  - name: distance_m
+    checks:
+      # Vide est permis : pas de distance pour l'escalade ou le yoga.
+      - invalid:
+          name: distance non négative
+          valid_min: 0

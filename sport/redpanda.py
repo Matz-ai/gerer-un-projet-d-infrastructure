@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SERVEUR = f"127.0.0.1:{os.environ.get('REDPANDA_PORT', '19092')}"
+# REDPANDA_SERVEUR : donné par docker-compose.yml, car « 127.0.0.1 » désigne le conteneur lui-même.
+SERVEUR = os.environ.get("REDPANDA_SERVEUR") or f"127.0.0.1:{os.environ.get('REDPANDA_PORT', '19092')}"
 TOPIC = "activites"
 TOPIC_REJETS = "activites.rejets"  # messages illisibles, mis de côté pour analyse
 
