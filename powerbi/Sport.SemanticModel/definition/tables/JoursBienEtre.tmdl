@@ -1,0 +1,63 @@
+/// Une ligne par salarié au dernier calcul, sans identifiant.
+table JoursBienEtre
+
+	measure 'Jours accordés' = SUM(JoursBienEtre[jours_bien_etre])
+		formatString: #,##0
+
+	measure 'Salariés' = COUNTROWS(JoursBienEtre)
+		formatString: #,##0
+
+	measure 'Bénéficiaires des jours' = COALESCE(CALCULATE(COUNTROWS(JoursBienEtre), JoursBienEtre[jours_bien_etre] > 0), 0)
+		formatString: #,##0
+
+	measure 'Part de bénéficiaires' = DIVIDE([Bénéficiaires des jours], [Salariés])
+		formatString: 0.0 %
+
+	/// Il leur manque 1 à 5 activités.
+	measure 'Proches du seuil' = COALESCE(CALCULATE(COUNTROWS(JoursBienEtre), JoursBienEtre[seances_manquantes] >= 1, JoursBienEtre[seances_manquantes] <= 5), 0)
+		formatString: #,##0
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	column nb_activites
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: nb_activites
+
+	column jours_bien_etre
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: jours_bien_etre
+
+	column seances_manquantes
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: seances_manquantes
+
+	column tranche
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tranche
+		sortByColumn: ordre_tranche
+
+	column ordre_tranche
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ordre_tranche
+
+	partition JoursBienEtre = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "jours_bien_etre"]}[Data]
+				in
+				    Vue

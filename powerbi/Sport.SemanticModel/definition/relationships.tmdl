@@ -1,0 +1,11 @@
+relationship JoursBienEtre_Departements
+	fromColumn: JoursBienEtre.departement
+	toColumn: Departements.departement
+
+relationship Pratique_Departements
+	fromColumn: Pratique.departement
+	toColumn: Departements.departement
+
+relationship Ecarts_Departements
+	fromColumn: Ecarts.departement
+	toColumn: Departements.departement

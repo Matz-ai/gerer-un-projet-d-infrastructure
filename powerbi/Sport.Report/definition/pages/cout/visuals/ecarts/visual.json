@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ecarts",
+  "position": {
+    "x": 16,
+    "y": 450,
+    "z": 9000,
+    "height": 254,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "id_salarie"
+                }
+              },
+              "queryRef": "Ecarts.id_salarie",
+              "nativeQueryRef": "N° salarié",
+              "displayName": "N° salarié"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "departement"
+                }
+              },
+              "queryRef": "Ecarts.departement",
+              "nativeQueryRef": "Département",
+              "displayName": "Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "mode"
+                }
+              },
+              "queryRef": "Ecarts.mode",
+              "nativeQueryRef": "Mode déclaré",
+              "displayName": "Mode déclaré"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "distance_km"
+                }
+              },
+              "queryRef": "Ecarts.distance_km",
+              "nativeQueryRef": "Distance (km)",
+              "displayName": "Distance (km)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "distance_max_km"
+                }
+              },
+              "queryRef": "Ecarts.distance_max_km",
+              "nativeQueryRef": "Maximum (km)",
+              "displayName": "Maximum (km)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ecarts"
+                    }
+                  },
+                  "Property": "motif"
+                }
+              },
+              "queryRef": "Ecarts.motif",
+              "nativeQueryRef": "Motif",
+              "displayName": "Motif"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ecarts"
+                  }
+                },
+                "Property": "distance_km"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trajets à vérifier par les RH'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "da9c510b-5dde-599d-836a-39f54adbf1a0"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "passages",
+  "position": {
+    "x": 438,
+    "y": 188,
+    "z": 7000,
+    "height": 516,
+    "width": 826,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "debut"
+                }
+              },
+              "queryRef": "Etapes.debut",
+              "nativeQueryRef": "Début",
+              "displayName": "Début"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "flux"
+                }
+              },
+              "queryRef": "Etapes.flux",
+              "nativeQueryRef": "Flow",
+              "displayName": "Flow"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "etape"
+                }
+              },
+              "queryRef": "Etapes.etape",
+              "nativeQueryRef": "Étape",
+              "displayName": "Étape"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "etat"
+                }
+              },
+              "queryRef": "Etapes.etat",
+              "nativeQueryRef": "État",
+              "displayName": "État"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "lignes"
+                }
+              },
+              "queryRef": "Etapes.lignes",
+              "nativeQueryRef": "Lignes traitées",
+              "displayName": "Lignes traitées"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "duree_s"
+                }
+              },
+              "queryRef": "Etapes.duree_s",
+              "nativeQueryRef": "Durée (s)",
+              "displayName": "Durée (s)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Etapes"
+                  }
+                },
+                "Property": "debut"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail des passages'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

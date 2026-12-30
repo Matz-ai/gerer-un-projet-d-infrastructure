@@ -1,0 +1,19 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Departements
+ref table Primes
+ref table Historique
+ref table Ecarts
+ref table JoursBienEtre
+ref table Pratique
+ref table Etapes
+ref table TempsReel
+
+ref expression Serveur
+ref expression Base

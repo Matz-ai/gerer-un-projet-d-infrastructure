@@ -1,0 +1,4 @@
+/// Adresse de PostgreSQL. Le port est POSTGRES_PORT dans le fichier .env.
+expression Serveur = "127.0.0.1:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression Base = "sport" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

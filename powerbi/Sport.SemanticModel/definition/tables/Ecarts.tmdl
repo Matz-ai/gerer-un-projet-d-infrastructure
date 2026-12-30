@@ -1,0 +1,44 @@
+/// Trajets domicile-travail à vérifier par les RH. Ni nom, ni adresse.
+table Ecarts
+
+	column id_salarie
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: id_salarie
+
+	column departement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: departement
+
+	column mode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mode
+
+	column distance_km
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: distance_km
+
+	column distance_max_km
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: distance_max_km
+
+	column motif
+		dataType: string
+		summarizeBy: none
+		sourceColumn: motif
+
+	partition Ecarts = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "ecarts_trajet"]}[Data]
+				in
+				    Vue

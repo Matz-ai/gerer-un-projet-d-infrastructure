@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "141060c7-de0a-57d3-96aa-68bc58e55d26"
+  }
+}
