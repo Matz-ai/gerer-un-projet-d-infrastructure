@@ -9,3 +9,8 @@ data/raw/*
 **/.pbi/
 *.pbix
 powerbi/chiffres_du_jour.md
+
+# Fichiers Excel fictifs (sport.fichiers_fictifs) et zip à déposer
+data/fictif/fichiers/
+*.zip
+*.tmp
