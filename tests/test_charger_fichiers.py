@@ -6,6 +6,7 @@ import pytest
 
 from sport.charger_fichiers import FICHIER_RH, FICHIER_SPORT, charger, controler, dossier, lire_excel
 from sport.charger_salaries import charger as charger_fictifs, lire as lire_fictifs
+from sport.fichiers_fictifs import DOSSIER as DOSSIER_FICTIF
 
 
 def ligne_rh(id_salarie=1, **modifs):
@@ -100,7 +101,8 @@ def test_salarie_parti_retire_avec_ses_activites(conn):
 
 
 # Contrôle des vrais fichiers, seulement s'ils sont présents sur ce poste (jamais dans le dépôt).
-VRAIS_FICHIERS = (dossier() / FICHIER_RH).exists() and (dossier() / FICHIER_SPORT).exists()
+FICHIERS_FICTIFS = dossier().resolve() == DOSSIER_FICTIF.resolve()
+VRAIS_FICHIERS = not FICHIERS_FICTIFS and all((dossier() / f).exists() for f in (FICHIER_RH, FICHIER_SPORT))
 
 
 @pytest.mark.skipif(not VRAIS_FICHIERS, reason="vrais fichiers absents (DOSSIER_DONNEES)")
