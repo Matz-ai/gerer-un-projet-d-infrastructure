@@ -1,6 +1,6 @@
 # Refaire le rapport à la main
 
-À utiliser seulement si `Sport.pbip` ne s'ouvre pas, ou s'ouvre mal. Compter une à deux heures.
+À utiliser seulement si `Sport.pbip` ne s'ouvre pas, ou s'ouvre mal.
 Si une seule page ou un seul visuel est cassé, ne refaire que lui.
 
 ## 1. Se connecter

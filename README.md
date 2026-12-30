@@ -1,7 +1,7 @@
 # Sport Data Solution : avantages sportifs (POC, Option B)
 
 Calcule qui a droit à la prime sportive (5 % du salaire brut) et aux 5 journées bien-être, et combien cela coûte.
-**État : lots 1 à 4.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
+**État : lots 1 à 5.** Les salariés viennent des vrais fichiers RH et sportifs ; les activités sont **simulées**.
 Les distances domicile-bureau attendent une clé Google Maps : sans elle, aucun trajet n'est validé et
 aucune prime n'est versée (68 trajets « à vérifier », 172 482,50 € de prime au maximum).
 
@@ -14,7 +14,7 @@ flowchart LR
   N[Nouvelle activité] --> P
   G[Google Maps, clé à créer] -.-> P
   P --> R[Redpanda] --> K[Slack, webhook à créer]
-  P -.-> B[Power BI, à faire]
+  P --> V[Vues bi, sans donnée nominative] --> B[Power BI, 4 pages]
   O[Kestra : charger, trajets, calculer] -->|chaque jour| P
   O --> T[Soda : 22 contrôles] --> P
   O -->|échec| K
@@ -36,18 +36,18 @@ par `DOSSIER_DONNEES` dans `.env`. Ils ne sont jamais versionnés.
 
 ### Mettre à jour une base existante
 
-Les scripts `sql/` ne sont joués seuls que sur une base vide. Sur une base déjà remplie, les jouer une fois à la main,
-dans l'ordre, **sans perdre de données**. D'abord compléter `.env` avec les nouvelles variables de `.env.example`, sinon
-`docker compose` refuse de démarrer.
+Les scripts `sql/` ne sont joués seuls que sur une base vide. Sur une base déjà remplie, ce bloc cherche ceux qui
+manquent et les joue dans l'ordre, **sans perdre de données**. D'abord compléter `.env` avec les nouvelles variables de
+`.env.example`, sinon `docker compose` refuse de démarrer.
 
 ```powershell
 docker compose up -d --wait postgres
-# Base du lot 1 seulement :
-docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/03_vrais_fichiers.sql
-# Base du lot 2 ou avant :
-docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/04_temps_reel.sql
-# Base du lot 3 ou avant :
-docker compose exec postgres psql -U admin -d sport -f /docker-entrypoint-initdb.d/05_suivi.sql
+$scripts = docker compose exec -T postgres psql -U admin -d sport -Atc "SELECT fichier FROM (VALUES ('03_vrais_fichiers.sql', 'rh.distances_trajet'), ('04_temps_reel.sql', 'sport.evenements'), ('05_suivi.sql', 'suivi.etapes'), ('06_rapport.sql', 'bi.cout_primes')) v (fichier, repere) WHERE to_regclass(repere) IS NULL ORDER BY fichier"
+"À jouer : $scripts"
+foreach ($s in $scripts) {
+    docker compose exec -T postgres psql -U admin -d sport -v ON_ERROR_STOP=1 -1 -q -f "/docker-entrypoint-initdb.d/$s"
+    if ($LASTEXITCODE -ne 0) { "ÉCHEC : $s"; break }
+}
 docker compose up -d --wait
 ```
 
@@ -140,13 +140,12 @@ veut dire « ne pas utiliser ces chiffres avant correction ».
 
 ## Suivi continu
 
-Trois vues, lisibles par Power BI, sans nom, identifiant ni message d'erreur :
+Deux vues, affichées par la page « Surveillance » du rapport, sans nom ni message d'erreur :
 
 | Vue | Contenu |
 |---|---|
 | `bi.suivi_etapes` | chaque passage d'étape : flow, début, fin, durée, état, lignes traitées |
 | `bi.suivi_temps_reel` | événements en attente, plus ancienne attente, délai d'envoi moyen et maximum, rejets sur 7 jours |
-| `bi.historique_indicateurs` | par date de calcul : taux, primes versées et en attente, jours bien-être |
 
 ```powershell
 docker compose exec postgres psql -U admin -d sport -c "SELECT * FROM bi.suivi_etapes ORDER BY debut DESC LIMIT 10"
@@ -207,6 +206,36 @@ docker compose exec postgres psql -U admin -d sport -c "SELECT id_activite, cree
 
 Messages mis de côté : `docker compose exec redpanda rpk topic consume activites.rejets --format '%h{%k=%v} | %v\n'`.
 
+## Rapport Power BI
+
+Le rapport est versionné en texte dans `powerbi/` (format PBIP) : ouvrir `powerbi/Sport.pbip` avec Power BI Desktop, puis se
+connecter avec l'utilisateur `powerbi` et le mot de passe `POWERBI_PASSWORD` de `.env`. Quatre pages :
+
+| Page | Vues lues | Question à laquelle elle répond |
+|---|---|---|
+| Coût des primes | `bi.cout_primes`, `bi.historique_indicateurs`, `bi.ecarts_trajet` | combien cela coûte, et quels trajets vérifier |
+| Jours bien-être | `bi.jours_bien_etre` | qui atteint 15 activités, par département |
+| Pratique sportive | `bi.pratique_sportive` | quels sports, combien, et les dernières activités |
+| Surveillance | `bi.suivi_etapes`, `bi.suivi_temps_reel` | le pipeline et le temps réel fonctionnent-ils |
+
+**En direct.** Le rapport interroge la base à chaque affichage (DirectQuery). Après `sport.recalculer --taux 7` ou
+`sport.nouvelle_activite`, le bouton *Actualiser* suffit.
+
+**Petits groupes.** Montant ÷ taux = salaire. Un département de moins de 5 bénéficiaires est donc fusionné dans « Départements
+regroupés », avec un autre s'il le faut pour atteindre 5. Le total reste exact, et une soustraction ne redonne que le groupe
+fusionné. Le seuil est la règle `effectif_minimal` de `rh.parametres`.
+
+**Vérifier les chiffres.** Cette commande écrit, page par page, ce que le rapport doit afficher maintenant dans
+`powerbi/chiffres_du_jour.md`. Un exemple est dans [powerbi/chiffres_attendus.md](powerbi/chiffres_attendus.md).
+
+```powershell
+.venv\Scripts\python -m sport.chiffres_attendus
+```
+
+**Limite.** Le projet a été écrit et contrôlé sans Power BI Desktop : schémas JSON officiels, validateur de Microsoft, lecture
+du modèle par la bibliothèque de Microsoft, champs comparés à la base. L'ouverture, l'aspect et les calculs DAX restent à
+vérifier dans Desktop. En cas de problème : [powerbi/refaire_a_la_main.md](powerbi/refaire_a_la_main.md).
+
 ## Tests
 
 ```powershell
@@ -224,7 +253,7 @@ Redpanda n'est pas nécessaire : un faux producteur et un faux Slack local le re
 |---|---|
 | `admin` | structure de la base et règles métier |
 | `pipeline` | Kestra : écrit salariés, activités, résultats, anomalies, distances et suivi ; lit les règles sans pouvoir les changer |
-| `powerbi` | lit seulement les vues du schéma `bi`, suivi compris (sans nom, adresse, salaire ni prime individuelle) |
+| `powerbi` | lit seulement les vues du schéma `bi` (sans nom, adresse, salaire ni prime individuelle ; petits groupes fusionnés) |
 | `temps_reel` | relais et notifieur : lit la table des événements, coche leurs dates d'envoi, note les rejets ; aucun accès au schéma `rh` |
 
 Ports, tous sur 127.0.0.1 : PostgreSQL 5433, Redpanda 19092, Kestra 8085. Arrêt : `docker compose down`.

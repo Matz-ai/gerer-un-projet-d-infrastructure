@@ -188,6 +188,27 @@ Choix : flow, étape et lien ; une erreur SQL peut citer un nom ou un salaire, e
 Choix : démarrés avec le reste, relancés seuls, une seule image Python.
 Écarté : deux terminaux ouverts, qu'une fermeture de session arrête sans bruit.
 
+**Petits groupes fusionnés dans le rapport**
+Choix : moins de 5 bénéficiaires, le département rejoint « Départements regroupés », qui compte toujours 5 personnes ou plus. Le total reste exact.
+Écarté : cacher la case, car « total - cases visibles » redonne le montant ; arrondir partout, ce qui fausse le coût annoncé.
+Limites : comparer deux totaux exacts avant et après la validation d'un seul trajet donne la prime de la personne ; un groupe de 5 dont les salaires sont proches donne un ordre de grandeur.
+
+**Masquage dans la base, pas dans Power BI**
+Choix : le rôle `powerbi` ne peut pas lire le détail, même en modifiant le rapport. Les montants par date sont arrondis au millier.
+Écarté : une mesure DAX qui masque ; la donnée serait quand même arrivée sur le poste.
+
+**DirectQuery**
+Choix : chaque affichage interroge la base, donc un taux ou une course se voit après *Actualiser*, et le fichier ne contient aucune donnée RH.
+Écarté : l'import, plus rapide mais avec une copie des données dans le `.pbix`. Limite : base arrêtée, rapport vide.
+
+**Rapport en texte (PBIP)**
+Choix : modèle et pages relus et testés comme du code ; pytest vérifie que chaque champ existe dans la base.
+Écarté : versionner le `.pbix`, un fichier binaire où l'on ne voit pas ce qui a changé.
+
+**Chiffres attendus calculés en SQL**
+Choix : mêmes vues et même rôle que le rapport, mais un autre calcul ; un écart signale une erreur de mesure ou de filtre.
+Écarté : vérifier à l'œil que « ça a l'air juste ».
+
 ## Scalabilité : que se passe-t-il si le volume grandit ?
 
 **Volume actuel.** 161 salariés, 8 806 activités, un pipeline d'environ 2 s. Un seul serveur suffit largement.
