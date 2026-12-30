@@ -7,7 +7,7 @@ from sport.messages import distance_lisible, duree_lisible, lire_evenement, redi
 
 
 def evenement(**changements):
-    contenu = {"id_activite": 1, "prenom": "Juliette", "nom": "Mendes", "type_sport": "Course à pied",
+    contenu = {"id_activite": 1, "prenom": "Camille", "nom": "Exemple", "type_sport": "Course à pied",
                "distance_m": 10800, "date_debut": "2026-12-23T09:00:00", "date_fin": "2026-12-23T09:46:00",
                "commentaire": None, **changements}
     return json.dumps(contenu).encode()
