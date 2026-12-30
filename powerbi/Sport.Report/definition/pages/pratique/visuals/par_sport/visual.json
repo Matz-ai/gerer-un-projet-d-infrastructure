@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_sport",
   "position": {
-    "x": 16,
-    "y": 190,
-    "z": 7000,
-    "height": 514,
-    "width": 410,
-    "tabOrder": 7000
+    "x": 876,
+    "y": 170,
+    "z": 19000,
+    "height": 538,
+    "width": 380,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -77,6 +77,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45L"
                 }
               }
             }

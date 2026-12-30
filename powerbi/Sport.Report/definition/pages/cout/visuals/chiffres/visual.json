@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "chiffres",
+  "position": {
+    "x": 24,
+    "y": 78,
+    "z": 5000,
+    "height": 76,
+    "width": 1232,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Primes"
+                    }
+                  },
+                  "Property": "Prime versée"
+                }
+              },
+              "queryRef": "Primes.Prime versée",
+              "nativeQueryRef": "Prime versée",
+              "displayName": "Prime versée"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Primes"
+                    }
+                  },
+                  "Property": "Primes versées"
+                }
+              },
+              "queryRef": "Primes.Primes versées",
+              "nativeQueryRef": "Salariés bénéficiaires",
+              "displayName": "Salariés bénéficiaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Historique"
+                    }
+                  },
+                  "Property": "Taux de prime"
+                }
+              },
+              "queryRef": "Historique.Taux de prime",
+              "nativeQueryRef": "Taux de prime",
+              "displayName": "Taux de prime"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Primes"
+                    }
+                  },
+                  "Property": "Trajets à vérifier"
+                }
+              },
+              "queryRef": "Primes.Trajets à vérifier",
+              "nativeQueryRef": "Trajets à vérifier",
+              "displayName": "Trajets à vérifier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Primes"
+                    }
+                  },
+                  "Property": "Prime en attente"
+                }
+              },
+              "queryRef": "Primes.Prime en attente",
+              "nativeQueryRef": "Prime en attente",
+              "displayName": "Prime en attente"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

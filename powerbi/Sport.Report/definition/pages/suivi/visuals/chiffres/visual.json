@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "chiffres",
+  "position": {
+    "x": 24,
+    "y": 78,
+    "z": 21000,
+    "height": 76,
+    "width": 1232,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Etapes"
+                    }
+                  },
+                  "Property": "Échecs sur 7 jours"
+                }
+              },
+              "queryRef": "Etapes.Échecs sur 7 jours",
+              "nativeQueryRef": "Échecs sur 7 jours",
+              "displayName": "Échecs sur 7 jours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TempsReel"
+                    }
+                  },
+                  "Property": "Messages en attente"
+                }
+              },
+              "queryRef": "TempsReel.Messages en attente",
+              "nativeQueryRef": "Messages en attente",
+              "displayName": "Messages en attente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TempsReel"
+                    }
+                  },
+                  "Property": "Rejets sur 7 jours"
+                }
+              },
+              "queryRef": "TempsReel.Rejets sur 7 jours",
+              "nativeQueryRef": "Messages rejetés sur 7 jours",
+              "displayName": "Messages rejetés sur 7 jours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TempsReel"
+                    }
+                  },
+                  "Property": "Délai moyen (s)"
+                }
+              },
+              "queryRef": "TempsReel.Délai moyen (s)",
+              "nativeQueryRef": "Délai moyen vers Slack (s)",
+              "displayName": "Délai moyen vers Slack (s)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -27,7 +27,7 @@ PAGES = [
         ("Coût à chaque date de calcul (versée, en attente)",
          """SELECT date_reference, cout_primes_arrondi, cout_en_attente_arrondi
             FROM bi.historique_indicateurs ORDER BY 1""", EURO),
-        ("Trajets à vérifier par les RH (nombre de lignes)", "SELECT count(*) FROM bi.ecarts_trajet", None),
+        ("Distance domicile-bureau", "SELECT tranche, mode, nb_salaries FROM bi.trajets ORDER BY ordre_tranche, mode", None),
     ]),
     ("Jours bien-être", [
         ("Jours accordés", "SELECT sum(jours_bien_etre) FROM bi.jours_bien_etre", None),
@@ -59,8 +59,11 @@ PAGES = [
         ("Messages rejetés sur 7 jours", "SELECT rejets_7j FROM bi.suivi_temps_reel", None),
         ("Délai moyen vers Slack (s)", "SELECT delai_moyen_7j_s FROM bi.suivi_temps_reel", DECIMAL),
         ("Dernier passage", "SELECT max(debut) FROM bi.suivi_etapes", None),
-        ("Passages d'étapes par jour",
-         "SELECT jour, etat, count(*) FROM bi.suivi_etapes GROUP BY 1, 2 ORDER BY 1 DESC, 2 LIMIT 10", None),
+        ("Où en est chaque étape",
+         "SELECT libelle, etat, resultat FROM bi.suivi_etapes WHERE dernier_passage = 'oui' ORDER BY 1", None),
+        ("Étapes du pipeline par jour",
+         """SELECT jour, etat, count(*) FROM bi.suivi_etapes WHERE flux = 'pipeline'
+            GROUP BY 1, 2 ORDER BY 1 DESC, 2 LIMIT 10""", None),
     ]),
 ]
 

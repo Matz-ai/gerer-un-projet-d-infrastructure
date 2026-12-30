@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_tranche",
   "position": {
-    "x": 16,
-    "y": 452,
-    "z": 7000,
-    "height": 252,
-    "width": 1248,
-    "tabOrder": 7000
+    "x": 24,
+    "y": 170,
+    "z": 13000,
+    "height": 538,
+    "width": 600,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "columnChart",

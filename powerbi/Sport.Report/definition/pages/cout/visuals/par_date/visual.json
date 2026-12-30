@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_date",
   "position": {
-    "x": 16,
-    "y": 478,
-    "z": 8000,
-    "height": 226,
-    "width": 618,
-    "tabOrder": 8000
+    "x": 756,
+    "y": 474,
+    "z": 10000,
+    "height": 234,
+    "width": 500,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "columnChart",
@@ -215,7 +215,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#e07b39'"
+                      "Value": "'#d9822b'"
                     }
                   }
                 }

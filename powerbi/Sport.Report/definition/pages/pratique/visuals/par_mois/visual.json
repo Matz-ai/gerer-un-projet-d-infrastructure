@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "par_mois",
   "position": {
-    "x": 438,
-    "y": 190,
-    "z": 8000,
-    "height": 220,
-    "width": 826,
-    "tabOrder": 8000
+    "x": 24,
+    "y": 170,
+    "z": 18000,
+    "height": 232,
+    "width": 820,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "columnChart",

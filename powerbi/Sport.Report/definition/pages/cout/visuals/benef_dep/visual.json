@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "benef_dep",
   "position": {
-    "x": 646,
-    "y": 190,
-    "z": 7500,
-    "height": 276,
-    "width": 618,
-    "tabOrder": 7500
+    "x": 756,
+    "y": 170,
+    "z": 8000,
+    "height": 284,
+    "width": 500,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -117,6 +117,23 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#a9bdd0'"
+                    }
+                  }
                 }
               }
             }

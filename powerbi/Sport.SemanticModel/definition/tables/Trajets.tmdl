@@ -1,0 +1,45 @@
+/// Nombre de salariés par mode et par distance. Aucun identifiant.
+table Trajets
+	lineageTag: 7ea91f57-ea88-4df3-9888-4258a35d36d6
+
+	measure 'Salariés par distance' = SUM(Trajets[nb_salaries])
+		formatString: #,##0
+		lineageTag: d513e5dc-b38f-4304-84ed-438bc36d8650
+
+	column mode
+		dataType: string
+		lineageTag: c3f84f12-58aa-4100-880f-9f413ed28ec3
+		summarizeBy: none
+		sourceColumn: mode
+
+	column tranche
+		dataType: string
+		lineageTag: fb1a09c8-4b9b-4e95-b972-1b12f6d7a998
+		summarizeBy: none
+		sourceColumn: tranche
+		sortByColumn: ordre_tranche
+
+	column ordre_tranche
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d366467-2f52-4087-a933-a5420dd2efcc
+		summarizeBy: none
+		sourceColumn: ordre_tranche
+
+	column nb_salaries
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4ff4918a-775c-481e-8fb0-9eaef89c2efe
+		summarizeBy: none
+		sourceColumn: nb_salaries
+
+	partition Trajets = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema = "bi", Item = "trajets"]}[Data]
+				in
+				    Vue
+

@@ -25,7 +25,7 @@ def lire_modele():
 def champs(noeud):
     """Tous les couples (table, champ) cités dans un visuel."""
     if isinstance(noeud, dict):
-        if "Property" in noeud:
+        if "Property" in noeud and "Entity" in noeud["Expression"]["SourceRef"]:  # sinon : alias interne d'un filtre
             yield noeud["Expression"]["SourceRef"]["Entity"], noeud["Property"]
         for valeur in noeud.values():
             yield from champs(valeur)

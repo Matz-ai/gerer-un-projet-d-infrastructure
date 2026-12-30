@@ -1,6 +1,6 @@
 # Chiffres attendus dans le rapport Power BI
 
-Calculés le 30/12/2026 à 15:28 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
+Calculés le 30/12/2026 à 15:37 par `python -m sport.chiffres_attendus`, avec le rôle `powerbi`.
 
 ## Coût des primes
 
@@ -11,8 +11,7 @@ Calculés le 30/12/2026 à 15:28 par `python -m sport.chiffres_attendus`, avec l
 | Prime en attente | 0,00 € |
 | Salariés bénéficiaires | 68 |
 | Trajets à vérifier | 0 |
-| Dernier calcul | 30/12/2026 15:27 |
-| Trajets à vérifier par les RH (nombre de lignes) | 0 |
+| Dernier calcul | 30/12/2026 15:32 |
 
 **Coût par département**
 
@@ -33,6 +32,16 @@ Calculés le 30/12/2026 à 15:28 par `python -m sport.chiffres_attendus`, avec l
 **Coût à chaque date de calcul (versée, en attente)**
 
 - 30/12/2026 · 172 000,00 € · 0,00 €
+
+**Distance domicile-bureau**
+
+- Moins de 2 km · Marche · 7
+- Moins de 2 km · Vélo · 1
+- 2 à 5 km · Marche · 7
+- 2 à 5 km · Vélo · 8
+- 5 à 10 km · Vélo · 29
+- 10 à 15 km · Vélo · 11
+- 15 à 25 km · Vélo · 5
 
 ## Jours bien-être
 
@@ -116,12 +125,21 @@ Calculés le 30/12/2026 à 15:28 par `python -m sport.chiffres_attendus`, avec l
 
 | Carte | Valeur |
 |---|---|
-| Échecs sur 7 jours | 0 |
+| Échecs sur 7 jours | 1 |
 | Messages en attente | 0 |
 | Messages rejetés sur 7 jours | 0 |
 | Délai moyen vers Slack (s) | 0,4 |
-| Dernier passage | 30/12/2026 15:15 |
+| Dernier passage | 30/12/2026 15:32 |
 
-**Passages d'étapes par jour**
+**Où en est chaque étape**
 
-- 30/12/2026 · Réussie · 21
+- 1. Charger les fichiers · Réussie · 161 salariés lus
+- 2. Mesurer les trajets · Réussie · Rien de nouveau à mesurer
+- 3. Calculer les droits · Réussie · 161 résultats
+- 4. Contrôler les données · Réussie · 22 contrôles passés
+- Surveiller le temps réel · Réussie · Aucun message en attente
+
+**Étapes du pipeline par jour**
+
+- 30/12/2026 · Réussie · 12
+- 30/12/2026 · Échouée · 1

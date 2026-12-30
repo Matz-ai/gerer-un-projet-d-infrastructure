@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Departements","Primes","Historique","Ecarts","JoursBienEtre","Pratique","Etapes","TempsReel","Serveur","Base"]
+annotation PBI_QueryOrder = ["Departements","Primes","Historique","Ecarts","JoursBienEtre","Pratique","Etapes","TempsReel","Trajets","Serveur","Base"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -21,6 +21,7 @@ ref table JoursBienEtre
 ref table Pratique
 ref table Etapes
 ref table TempsReel
+ref table Trajets
 
 ref cultureInfo fr-FR
 

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "dernieres",
   "position": {
-    "x": 438,
-    "y": 422,
-    "z": 9000,
-    "height": 282,
-    "width": 826,
-    "tabOrder": 9000
+    "x": 24,
+    "y": 420,
+    "z": 20000,
+    "height": 288,
+    "width": 820,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "tableEx",
@@ -146,7 +146,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "145D"
                 }
               }
             }
@@ -160,7 +160,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "135D"
+                  "Value": "130D"
                 }
               }
             }

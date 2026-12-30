@@ -35,9 +35,12 @@ table Primes
 	column date_reference
 		dataType: dateTime
 		formatString: dd/MM/yyyy
+		sourceProviderType: date
 		lineageTag: 2883a82f-cddc-45d0-9f57-b74ddc0f7da0
 		summarizeBy: none
 		sourceColumn: date_reference
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column statut
 		dataType: string

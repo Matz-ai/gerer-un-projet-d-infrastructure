@@ -21,7 +21,7 @@ GRANT SELECT ON rh.historique_indicateurs TO pipeline;
 -- Les anciennes vues donnaient le montant exact d'un petit département, ou plus de détail que le rapport n'en demande.
 DROP VIEW IF EXISTS bi.cout_par_departement, bi.salaries, bi.activites, bi.eligibilite,
     bi.cout_primes, bi.historique_indicateurs, bi.ecarts_trajet, bi.jours_bien_etre, bi.pratique_sportive,
-    bi.departements, bi.suivi_etapes, bi.suivi_temps_reel;
+    bi.departements, bi.suivi_etapes, bi.suivi_temps_reel, bi.trajets;
 
 CREATE VIEW bi.departements AS
     SELECT DISTINCT departement FROM rh.salaries;
@@ -81,6 +81,18 @@ CREATE VIEW bi.ecarts_trajet AS
            e.distance_domicile_km AS distance_km, e.distance_max_km, e.motif
     FROM rh.ecarts_trajet e JOIN rh.salaries s USING (id_salarie);
 
+-- Répartition des trajets à pied ou à vélo : des effectifs seulement, ni identifiant ni département.
+CREATE VIEW bi.trajets AS
+    SELECT CASE s.moyen_deplacement WHEN 'marche' THEN 'Marche' ELSE 'Vélo' END AS mode, t.tranche, t.ordre_tranche,
+           count(*)::integer AS nb_salaries
+    FROM rh.salaries s
+    CROSS JOIN LATERAL (SELECT width_bucket(s.distance_domicile_km, ARRAY[0, 2, 5, 10, 15, 25.01]) AS n) b
+    CROSS JOIN LATERAL (SELECT coalesce((ARRAY['Moins de 2 km', '2 à 5 km', '5 à 10 km', '10 à 15 km', '15 à 25 km',
+                                               'Plus de 25 km'])[b.n], 'Inconnue') AS tranche,
+                               coalesce(b.n, 7) AS ordre_tranche) t
+    WHERE s.moyen_deplacement IN ('marche', 'velo')
+    GROUP BY 1, 2, 3;
+
 -- Une ligne par salarié au dernier calcul, sans identifiant : le rapport compte, il ne désigne personne.
 CREATE VIEW bi.jours_bien_etre AS
     SELECT s.departement, e.nb_activites, e.jours_bien_etre,
@@ -116,7 +128,23 @@ CREATE VIEW bi.suivi_etapes AS
            -- Un conteneur tué ne peut pas écrire son échec : sans fin au bout d'une heure, on le dit.
            CASE WHEN etat = 'reussie' THEN 'Réussie' WHEN etat = 'echouee' THEN 'Échouée'
                 WHEN debut < now() - interval '1 hour' THEN 'Interrompue' ELSE 'En cours' END AS etat,
-           lignes, round(extract(epoch FROM fin - debut), 1) AS duree_s
+           lignes, round(extract(epoch FROM fin - debut), 1) AS duree_s,
+           CASE etape WHEN 'charger'  THEN '1. Charger les fichiers' WHEN 'trajets'   THEN '2. Mesurer les trajets'
+                      WHEN 'calculer' THEN '3. Calculer les droits'  WHEN 'controler' THEN '4. Contrôler les données'
+                      ELSE 'Surveiller le temps réel' END AS libelle,
+           -- Le message d'une erreur technique peut citer une donnée RH : on ne montre que ceux de nos propres contrôles.
+           CASE WHEN etat = 'echouee' AND etape IN ('controler', 'surveiller') AND message LIKE 'ValueError : %'
+                    THEN regexp_replace(regexp_replace(message, '^ValueError : (\d+ contrôle\(s\) de données KO : )?', 'Règle non respectée : '),
+                                        '(salaries|activites|eligibilite) : ', '', 'g')
+                WHEN etat = 'echouee'   THEN 'Erreur technique, détail dans Kestra'
+                WHEN etat <> 'reussie'  THEN NULL
+                WHEN etape = 'charger'  THEN lignes || ' salariés lus'
+                WHEN etape = 'trajets'  THEN CASE lignes WHEN 0 THEN 'Rien de nouveau à mesurer' ELSE lignes || ' mesurés' END
+                WHEN etape = 'calculer' THEN lignes || ' résultats'
+                WHEN etape = 'controler' THEN lignes || ' contrôles passés'
+                WHEN lignes = 0          THEN 'Aucun message en attente'
+                ELSE lignes || ' en attente' END AS resultat,
+           CASE WHEN id = max(id) OVER (PARTITION BY flux, etape) THEN 'oui' ELSE 'non' END AS dernier_passage
     FROM suivi.etapes;
 
 CREATE VIEW bi.suivi_temps_reel AS

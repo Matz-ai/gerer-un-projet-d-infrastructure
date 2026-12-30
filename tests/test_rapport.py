@@ -144,3 +144,21 @@ def test_chiffres_attendus_avec_le_role_du_rapport(conn):
     vrai_total = sum(Decimal(30000 + 137 * n) for n in range(1, 8)) * Decimal("0.05")
     assert f"| Prime versée | {ecrire_valeur(vrai_total, EURO)} |" in texte
     assert "| Taux de prime | 5,0 % |" in texte and REGROUPES in texte
+
+
+def test_repartition_des_trajets(conn):
+    preparer(conn, {"A": 6}, distance=16)
+    conn.execute("UPDATE rh.salaries SET distance_domicile_km = NULL WHERE id_salarie = 1")
+    conn.execute("UPDATE rh.salaries SET distance_domicile_km = 25 WHERE id_salarie = 2")
+    assert conn.execute("SELECT mode, tranche, nb_salaries FROM bi.trajets ORDER BY ordre_tranche").fetchall() \
+        == [("Vélo", "15 à 25 km", 5), ("Vélo", "Inconnue", 1)]
+
+
+@pytest.mark.parametrize("etape, message, attendu", [
+    ("controler", "ValueError : 1 contrôle(s) de données KO : activites : futur", "Règle non respectée : futur"),
+    ("charger", "ValueError : could not convert string to float: 'DUPONT'", "Erreur technique, détail dans Kestra"),
+    ("controler", "UniqueViolation : DUPONT", "Erreur technique, détail dans Kestra"),
+])
+def test_cause_d_echec_sans_donnee_rh(conn, etape, message, attendu):
+    conn.execute("INSERT INTO suivi.etapes (flux, etape, etat, message) VALUES ('test', %s, 'echouee', %s)", (etape, message))
+    assert conn.execute("SELECT resultat FROM bi.suivi_etapes WHERE flux = 'test'").fetchall() == [(attendu,)]

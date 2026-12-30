@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "titre",
   "position": {
-    "x": 0,
-    "y": 0,
-    "z": 0,
-    "height": 76,
-    "width": 1280,
-    "tabOrder": 0
+    "x": 24,
+    "y": 12,
+    "z": 3000,
+    "height": 60,
+    "width": 960,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -23,8 +23,7 @@
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#ffffff",
-                      "fontFamily": "Segoe UI Semibold"
+                      "color": "#252423"
                     }
                   }
                 ]
@@ -32,11 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Activités des 12 derniers mois. Une course saisie en direct apparaît dès l’actualisation, sans attendre le calcul du jour.",
+                    "value": "12 derniers mois. Une activité saisie en direct apparaît dès l'actualisation.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#c9d8e6",
-                      "fontFamily": "Segoe UI"
+                      "color": "#605e5c"
                     }
                   }
                 ]
@@ -46,72 +44,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#13293d'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

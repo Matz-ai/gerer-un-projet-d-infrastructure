@@ -103,6 +103,18 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1942.5588731286477,
+            "y": 295.11693516409872
+          },
+          "nodeIndex": "Trajets",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",

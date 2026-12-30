@@ -15,6 +15,15 @@ table Etapes
 		formatString: dd/MM/yyyy HH:mm
 		lineageTag: 88f18e52-7ef4-4b2e-85e6-f0d67d806ebf
 
+	measure 'Durée moyenne (s)' = AVERAGE(Etapes[duree_s])
+		formatString: 0.0
+		lineageTag: 670408e5-8e93-4373-8b75-fb8c0878661c
+
+	/// Couleur du texte de la colonne État.
+	measure 'Couleur état' = SWITCH(SELECTEDVALUE(Etapes[etat]), "Réussie", "#4c9a6a", "En cours", "#605e5c", "#c0392b")
+		isHidden
+		lineageTag: ff80b9a6-74de-487d-a27b-6f6062240080
+
 	column id
 		dataType: int64
 		formatString: 0
@@ -57,9 +66,12 @@ table Etapes
 	column jour
 		dataType: dateTime
 		formatString: dd/MM/yyyy
+		sourceProviderType: date
 		lineageTag: ccf01dcb-ee5a-4f4e-93dd-422ee893c73f
 		summarizeBy: none
 		sourceColumn: jour
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column age_jours
 		dataType: int64
@@ -88,6 +100,25 @@ table Etapes
 		lineageTag: bfefa035-7ba4-4bdb-b12e-8492f7e1b7ee
 		summarizeBy: none
 		sourceColumn: duree_s
+
+	column libelle
+		dataType: string
+		lineageTag: 10ff0302-031b-4017-b789-743f21b09a40
+		summarizeBy: none
+		sourceColumn: libelle
+
+	column resultat
+		dataType: string
+		lineageTag: 7d00b2da-c45a-4571-b922-79d231f1baef
+		summarizeBy: none
+		sourceColumn: resultat
+
+	column dernier_passage
+		dataType: string
+		isHidden
+		lineageTag: e5cf12ca-782e-4c1c-be51-06601149b3b0
+		summarizeBy: none
+		sourceColumn: dernier_passage
 
 	partition Etapes = m
 		mode: directQuery

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "chiffres",
+  "position": {
+    "x": 24,
+    "y": 78,
+    "z": 17000,
+    "height": 76,
+    "width": 1232,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "Activités"
+                }
+              },
+              "queryRef": "Pratique.Activités",
+              "nativeQueryRef": "Activités",
+              "displayName": "Activités"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "Pratiquants"
+                }
+              },
+              "queryRef": "Pratique.Pratiquants",
+              "nativeQueryRef": "Pratiquants",
+              "displayName": "Pratiquants"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "Distance totale (km)"
+                }
+              },
+              "queryRef": "Pratique.Distance totale (km)",
+              "nativeQueryRef": "Distance totale (km)",
+              "displayName": "Distance totale (km)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "Heures de sport"
+                }
+              },
+              "queryRef": "Pratique.Heures de sport",
+              "nativeQueryRef": "Heures de sport",
+              "displayName": "Heures de sport"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pratique"
+                    }
+                  },
+                  "Property": "Saisies en direct"
+                }
+              },
+              "queryRef": "Pratique.Saisies en direct",
+              "nativeQueryRef": "Saisies en direct",
+              "displayName": "Saisies en direct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

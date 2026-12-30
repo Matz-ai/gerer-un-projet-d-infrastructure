@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "chiffres",
+  "position": {
+    "x": 24,
+    "y": 78,
+    "z": 12000,
+    "height": 76,
+    "width": 1232,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JoursBienEtre"
+                    }
+                  },
+                  "Property": "Jours accordés"
+                }
+              },
+              "queryRef": "JoursBienEtre.Jours accordés",
+              "nativeQueryRef": "Jours accordés",
+              "displayName": "Jours accordés"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JoursBienEtre"
+                    }
+                  },
+                  "Property": "Bénéficiaires des jours"
+                }
+              },
+              "queryRef": "JoursBienEtre.Bénéficiaires des jours",
+              "nativeQueryRef": "Bénéficiaires",
+              "displayName": "Bénéficiaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JoursBienEtre"
+                    }
+                  },
+                  "Property": "Part de bénéficiaires"
+                }
+              },
+              "queryRef": "JoursBienEtre.Part de bénéficiaires",
+              "nativeQueryRef": "Part des salariés",
+              "displayName": "Part des salariés"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "JoursBienEtre"
+                    }
+                  },
+                  "Property": "Proches du seuil"
+                }
+              },
+              "queryRef": "JoursBienEtre.Proches du seuil",
+              "nativeQueryRef": "À 1 à 5 activités du seuil",
+              "displayName": "À 1 à 5 activités du seuil"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

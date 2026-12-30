@@ -17,6 +17,7 @@ Si une seule page ou un seul visuel est cassé, ne refaire que lui.
 | `bi.cout_primes` | `Primes` |
 | `bi.historique_indicateurs` | `Historique` |
 | `bi.ecarts_trajet` | `Ecarts` |
+| `bi.trajets` | `Trajets` |
 | `bi.jours_bien_etre` | `JoursBienEtre` |
 | `bi.pratique_sportive` | `Pratique` |
 | `bi.suivi_etapes` | `Etapes` |
@@ -32,7 +33,7 @@ Vue *Modèle* : supprimer les relations créées toutes seules, puis en créer t
 
 `Primes` reste seule, exprès : ses petits départements sont regroupés, un filtre par département donnerait un total faux.
 
-Dans `JoursBienEtre`, sélectionner `tranche`, puis *Outils de colonne > Trier par colonne > ordre_tranche*.
+Dans `JoursBienEtre` puis dans `Trajets`, sélectionner `tranche`, puis *Outils de colonne > Trier par colonne > ordre_tranche*.
 
 ## 3. Créer les mesures
 
@@ -59,12 +60,6 @@ Versée (arrondie) = SUM(Historique[cout_primes_arrondi])
 En attente (arrondie) = SUM(Historique[cout_en_attente_arrondi])
 ```
 
-**Ecarts**
-
-```dax
-Titre des écarts = IF([Trajets à vérifier] = 0, "Trajets à vérifier : aucun, tous les trajets sont validés", "Trajets à vérifier par les RH : " & [Trajets à vérifier])
-```
-
 **JoursBienEtre**
 
 ```dax
@@ -88,9 +83,17 @@ Saisies en direct = COALESCE(CALCULATE(COUNTROWS(Pratique), Pratique[origine] = 
 **Etapes**
 
 ```dax
+Durée moyenne (s) = AVERAGE(Etapes[duree_s])
+Couleur état = SWITCH(SELECTEDVALUE(Etapes[etat]), "Réussie", "#4c9a6a", "En cours", "#605e5c", "#c0392b")
 Passages = COUNTROWS(Etapes)
 Échecs sur 7 jours = COALESCE(CALCULATE(COUNTROWS(Etapes), Etapes[etat] IN {"Échouée", "Interrompue"}, Etapes[age_jours] < 7), 0)
 Dernier passage = MAX(Etapes[debut])
+```
+
+**Trajets**
+
+```dax
+Salariés par distance = SUM(Trajets[nb_salaries])
 ```
 
 **TempsReel**
@@ -108,45 +111,53 @@ date et heure pour *Dernier calcul* et *Dernier passage*, nombre entier pour le 
 
 Une carte = un visuel *Carte* avec une seule mesure. Pour chaque tableau, choisir *Ne pas résumer* sur les nombres.
 
-**Page 1, Coût des primes**
+**Page 1, Coût des primes de mobilité**
 
 | Visuel | Champs |
 |---|---|
-| 6 cartes | Prime versée, Primes versées, Taux de prime, Prime en attente, Trajets à vérifier, Dernier calcul |
+| Carte, en haut à droite | Dernier calcul |
+| Carte à plusieurs lignes | Prime versée, Primes versées, Taux de prime, Trajets à vérifier, Prime en attente |
 | Barres empilées « Coût par département » | axe `Primes[departement]`, légende `Primes[statut]`, valeur Coût |
 | Barres « Bénéficiaires par département » | axe `Primes[departement]`, valeur Primes versées |
+| Colonnes empilées « Distance domicile-bureau » | axe `Trajets[tranche]`, légende `Trajets[mode]`, valeur Salariés par distance |
 | Colonnes empilées « Coût à chaque date de calcul » | axe `Historique[date_reference]`, valeurs Versée (arrondie) et En attente (arrondie) |
-| Tableau, titre = mesure Titre des écarts | `Ecarts` : id_salarie, departement, mode, distance_km, distance_max_km, motif |
+
+La table `Ecarts` n'est sur aucune page : elle est vide tant que tous les trajets sont validés. Si la carte
+« Trajets à vérifier » dépasse 0, ajouter un tableau avec ses colonnes.
 
 **Page 2, Jours bien-être**
 
 | Visuel | Champs |
 |---|---|
 | Segment, liste déroulante | `Departements[departement]` |
-| 4 cartes | Jours accordés, Bénéficiaires des jours, Part de bénéficiaires, Proches du seuil |
+| Carte à plusieurs lignes | Jours accordés, Bénéficiaires des jours, Part de bénéficiaires, Proches du seuil |
+| Colonnes « Salariés par nombre d'activités » | axe `JoursBienEtre[tranche]`, valeur Salariés |
 | Barres « Jours accordés par département » | axe `Departements[departement]`, valeur Jours accordés |
 | Barres « Part des salariés qui y ont droit » | axe `Departements[departement]`, valeur Part de bénéficiaires |
-| Colonnes « Salariés par nombre d'activités » | axe `JoursBienEtre[tranche]`, valeur Salariés |
 
 **Page 3, Pratique sportive**
 
 | Visuel | Champs |
 |---|---|
 | Segment, liste déroulante | `Departements[departement]` |
-| 5 cartes | Activités, Pratiquants, Distance totale (km), Heures de sport, Saisies en direct |
-| Barres « Activités par sport » | axe `Pratique[type_sport]`, valeur Activités |
+| Carte à plusieurs lignes | Activités, Pratiquants, Distance totale (km), Heures de sport, Saisies en direct |
 | Colonnes « Activités par mois » | axe `Pratique[mois]`, valeur Activités, tri par mois croissant |
+| Barres « Activités par sport » | axe `Pratique[type_sport]`, valeur Activités |
 | Tableau « Dernières activités » | `Pratique` : date_debut, departement, type_sport, distance_km, duree_min, origine ; tri par date_debut décroissante |
 
 **Page 4, Surveillance**
 
 | Visuel | Champs |
 |---|---|
-| 5 cartes | Échecs sur 7 jours, Messages en attente, Rejets sur 7 jours, Délai moyen (s), Dernier passage |
-| Colonnes empilées « Passages d'étapes par jour » | axe `Etapes[jour]`, légende `Etapes[etat]`, valeur Passages |
-| Tableau « Détail des passages » | `Etapes` : debut, flux, etape, etat, lignes, duree_s ; tri par debut décroissant |
+| Carte, en haut à droite | Dernier passage |
+| Carte à plusieurs lignes | Échecs sur 7 jours, Messages en attente, Rejets sur 7 jours, Délai moyen (s) |
+| Tableau « Où en est chaque étape » | `Etapes` : libelle, etat, debut, duree_s, resultat ; filtre dernier_passage = oui |
+| Tableau « Historique du pipeline » | `Etapes` : debut, libelle, etat, resultat ; filtre flux = pipeline ; tri par debut décroissant |
+| Colonnes empilées « Étapes du pipeline par jour » | axe `Etapes[jour]`, légende `Etapes[etat]`, valeur Passages ; filtre flux = pipeline |
+| Barres « Durée moyenne par étape » | axe `Etapes[libelle]`, valeur Durée moyenne (s) ; filtre flux = pipeline |
 
-Couleurs : bandeau `#13293d`, versée `#1f6fb2`, en attente `#e07b39` ; réussie `#2e9e5b`, échouée `#d03b3b`, interrompue `#f2b134`.
+Couleurs : `#1f6fb2`, second plan `#a9bdd0`, en attente et marche `#d9822b` ; réussie `#4c9a6a`, échouée `#c0392b`. Pour la
+colonne État : *Mise en forme conditionnelle*, couleur de police, valeur du champ Couleur état.
 
 ## 5. Vérifier
 

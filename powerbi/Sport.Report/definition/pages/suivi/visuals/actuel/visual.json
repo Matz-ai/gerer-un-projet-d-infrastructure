@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "ecarts",
+  "name": "actuel",
   "position": {
-    "x": 646,
-    "y": 478,
-    "z": 9000,
-    "height": 226,
-    "width": 618,
-    "tabOrder": 9000
+    "x": 24,
+    "y": 170,
+    "z": 23000,
+    "height": 190,
+    "width": 780,
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,90 +20,75 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Ecarts"
+                      "Entity": "Etapes"
                     }
                   },
-                  "Property": "id_salarie"
+                  "Property": "libelle"
                 }
               },
-              "queryRef": "Ecarts.id_salarie",
-              "nativeQueryRef": "N° salarié",
-              "displayName": "N° salarié"
+              "queryRef": "Etapes.libelle",
+              "nativeQueryRef": "Étape",
+              "displayName": "Étape"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Ecarts"
+                      "Entity": "Etapes"
                     }
                   },
-                  "Property": "departement"
+                  "Property": "etat"
                 }
               },
-              "queryRef": "Ecarts.departement",
-              "nativeQueryRef": "Département",
-              "displayName": "Département"
+              "queryRef": "Etapes.etat",
+              "nativeQueryRef": "État",
+              "displayName": "État"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Ecarts"
+                      "Entity": "Etapes"
                     }
                   },
-                  "Property": "mode"
+                  "Property": "debut"
                 }
               },
-              "queryRef": "Ecarts.mode",
-              "nativeQueryRef": "Mode déclaré",
-              "displayName": "Mode déclaré"
+              "queryRef": "Etapes.debut",
+              "nativeQueryRef": "Dernier passage",
+              "displayName": "Dernier passage"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Ecarts"
+                      "Entity": "Etapes"
                     }
                   },
-                  "Property": "distance_km"
+                  "Property": "duree_s"
                 }
               },
-              "queryRef": "Ecarts.distance_km",
-              "nativeQueryRef": "Distance (km)",
-              "displayName": "Distance (km)"
+              "queryRef": "Etapes.duree_s",
+              "nativeQueryRef": "Durée (s)",
+              "displayName": "Durée (s)"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Ecarts"
+                      "Entity": "Etapes"
                     }
                   },
-                  "Property": "distance_max_km"
+                  "Property": "resultat"
                 }
               },
-              "queryRef": "Ecarts.distance_max_km",
-              "nativeQueryRef": "Maximum (km)",
-              "displayName": "Maximum (km)"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ecarts"
-                    }
-                  },
-                  "Property": "motif"
-                }
-              },
-              "queryRef": "Ecarts.motif",
-              "nativeQueryRef": "Motif",
-              "displayName": "Motif"
+              "queryRef": "Etapes.resultat",
+              "nativeQueryRef": "Résultat",
+              "displayName": "Résultat"
             }
           ]
         }
@@ -115,13 +100,13 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Ecarts"
+                    "Entity": "Etapes"
                   }
                 },
-                "Property": "distance_km"
+                "Property": "libelle"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -146,13 +131,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "190D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.id_salarie"
+            "metadata": "Etapes.libelle"
           }
         },
         {
@@ -160,13 +145,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "80D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.departement"
+            "metadata": "Etapes.etat"
           }
         },
         {
@@ -174,13 +159,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "105D"
+                  "Value": "140D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.mode"
+            "metadata": "Etapes.debut"
           }
         },
         {
@@ -188,13 +173,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "80D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.distance_km"
+            "metadata": "Etapes.duree_s"
           }
         },
         {
@@ -202,27 +187,45 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "105D"
+                  "Value": "270D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.distance_max_km"
+            "metadata": "Etapes.resultat"
           }
-        },
+        }
+      ],
+      "values": [
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Etapes"
+                        }
+                      },
+                      "Property": "Couleur état"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Ecarts.motif"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Etapes.etat"
           }
         }
       ],
@@ -245,13 +248,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Ecarts"
-                    }
-                  },
-                  "Property": "Titre des écarts"
+                "Literal": {
+                  "Value": "'Où en est chaque étape'"
                 }
               }
             }
@@ -260,5 +258,62 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filtre_dernier_passage",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Etapes"
+              }
+            },
+            "Property": "dernier_passage"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "e",
+              "Entity": "Etapes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "e"
+                          }
+                        },
+                        "Property": "dernier_passage"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'oui'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

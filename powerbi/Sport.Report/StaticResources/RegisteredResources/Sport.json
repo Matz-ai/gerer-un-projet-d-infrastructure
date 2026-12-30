@@ -2,40 +2,40 @@
   "name": "Sport.json",
   "dataColors": [
     "#1f6fb2",
-    "#e07b39",
-    "#2e9e5b",
-    "#f2b134",
-    "#7a5ea8",
-    "#3aa6a0",
-    "#c94f7c",
-    "#13293d"
+    "#d9822b",
+    "#4c9a6a",
+    "#a9bdd0",
+    "#8a6fa8",
+    "#c9a227",
+    "#5f9ea0",
+    "#605e5c"
   ],
-  "foreground": "#13293d",
+  "foreground": "#252423",
   "background": "#ffffff",
-  "tableAccent": "#1f6fb2",
-  "good": "#2e9e5b",
-  "neutral": "#f2b134",
-  "bad": "#d03b3b",
+  "tableAccent": "#d9d9d9",
+  "good": "#4c9a6a",
+  "neutral": "#d9822b",
+  "bad": "#c0392b",
   "textClasses": {
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 10,
-      "color": "#5b6b7a"
+      "color": "#605e5c"
     },
     "title": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "fontSize": 12,
-      "color": "#13293d"
+      "color": "#252423"
     },
     "callout": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "fontSize": 22,
-      "color": "#13293d"
+      "color": "#252423"
     },
     "header": {
-      "fontFace": "Segoe UI Semibold",
+      "fontFace": "Segoe UI",
       "fontSize": 11,
-      "color": "#13293d"
+      "color": "#252423"
     }
   },
   "visualStyles": {
@@ -43,70 +43,32 @@
       "*": {
         "background": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#ffffff"
-              }
-            },
-            "transparency": 0
+            "show": false
           }
         ],
         "border": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#dbe4ec"
-              }
-            },
-            "radius": 8
+            "show": false
           }
         ],
         "title": [
           {
             "fontColor": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "fontSize": 12,
-            "fontFamily": "Segoe UI Semibold"
+            "bold": true,
+            "fontFamily": "Segoe UI"
           }
         ],
         "padding": [
           {
-            "top": 8,
-            "bottom": 8,
-            "left": 12,
-            "right": 12
-          }
-        ]
-      }
-    },
-    "card": {
-      "*": {
-        "labels": [
-          {
-            "color": {
-              "solid": {
-                "color": "#13293d"
-              }
-            },
-            "fontSize": 20,
-            "fontFamily": "Segoe UI Semibold"
-          }
-        ],
-        "title": [
-          {
-            "fontColor": {
-              "solid": {
-                "color": "#5b6b7a"
-              }
-            },
-            "fontSize": 10,
-            "fontFamily": "Segoe UI",
-            "alignment": "center"
+            "top": 4,
+            "bottom": 4,
+            "left": 4,
+            "right": 4
           }
         ]
       }
@@ -117,7 +79,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -129,7 +91,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -141,18 +103,18 @@
           {
             "color": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "fontSize": 10,
-            "fontFamily": "Segoe UI Semibold"
+            "fontFamily": "Segoe UI"
           }
         ],
         "legend": [
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -167,7 +129,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -179,7 +141,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -191,18 +153,18 @@
           {
             "color": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "fontSize": 10,
-            "fontFamily": "Segoe UI Semibold"
+            "fontFamily": "Segoe UI"
           }
         ],
         "legend": [
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -217,7 +179,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -229,7 +191,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
@@ -241,22 +203,55 @@
           {
             "color": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "fontSize": 10,
-            "fontFamily": "Segoe UI Semibold"
+            "fontFamily": "Segoe UI"
           }
         ],
         "legend": [
           {
             "labelColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "fontSize": 10,
             "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    },
+    "multiRowCard": {
+      "*": {
+        "dataLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#252423"
+              }
+            },
+            "fontSize": 20,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#605e5c"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "card": [
+          {
+            "barShow": false,
+            "outline": "None",
+            "cardPadding": 0
           }
         ]
       }
@@ -268,14 +263,14 @@
             "gridHorizontal": true,
             "gridHorizontalColor": {
               "solid": {
-                "color": "#dbe4ec"
+                "color": "#ebebeb"
               }
             },
             "gridVertical": false,
             "rowPadding": 3,
             "outlineColor": {
               "solid": {
-                "color": "#dbe4ec"
+                "color": "#d9d9d9"
               }
             }
           }
@@ -284,15 +279,15 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#5b6b7a"
+                "color": "#605e5c"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#eef4f9"
+                "color": "#ffffff"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
+            "fontFamily": "Segoe UI",
             "fontSize": 10
           }
         ],
@@ -300,7 +295,7 @@
           {
             "fontColorPrimary": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "backColorPrimary": {
@@ -310,7 +305,7 @@
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#13293d"
+                "color": "#252423"
               }
             },
             "backColorSecondary": {

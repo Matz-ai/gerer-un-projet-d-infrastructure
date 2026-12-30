@@ -2,9 +2,6 @@
 table Ecarts
 	lineageTag: d017c688-a5a1-4a4a-bdc0-54cfa7efd43c
 
-	/// Titre du tableau : dit clairement quand il est vide parce que tout va bien.
-	measure 'Titre des écarts' = IF([Trajets à vérifier] = 0, "Trajets à vérifier : aucun, tous les trajets sont validés", "Trajets à vérifier par les RH : " & [Trajets à vérifier])
-
 	column id_salarie
 		dataType: int64
 		formatString: 0

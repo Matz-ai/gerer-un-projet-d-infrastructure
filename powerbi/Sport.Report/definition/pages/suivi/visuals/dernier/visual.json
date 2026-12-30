@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "dernier",
   "position": {
-    "x": 1024,
-    "y": 90,
-    "z": 5000,
-    "height": 88,
+    "x": 1016,
+    "y": 12,
+    "z": 22000,
+    "height": 60,
     "width": 240,
-    "tabOrder": 5000
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "card",
@@ -50,17 +50,10 @@
       "labels": [
         {
           "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "12D"
                 }
               }
             }
@@ -68,6 +61,7 @@
         }
       ]
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -89,7 +83,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

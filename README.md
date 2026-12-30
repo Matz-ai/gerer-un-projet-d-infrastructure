@@ -161,7 +161,7 @@ Deux vues, affichées par la page « Surveillance » du rapport, sans nom ni mes
 
 | Vue | Contenu |
 |---|---|
-| `bi.suivi_etapes` | chaque passage d'étape : flow, début, fin, durée, état, lignes traitées |
+| `bi.suivi_etapes` | chaque passage d'étape : flow, début, fin, durée, état, résultat ou cause de l'échec |
 | `bi.suivi_temps_reel` | événements en attente, plus ancienne attente, délai d'envoi moyen et maximum, rejets sur 7 jours |
 
 ```powershell
@@ -230,7 +230,7 @@ connecter avec l'utilisateur `powerbi` et le mot de passe `POWERBI_PASSWORD` de 
 
 | Page | Vues lues | Question à laquelle elle répond |
 |---|---|---|
-| Coût des primes | `bi.cout_primes`, `bi.historique_indicateurs`, `bi.ecarts_trajet` | combien cela coûte, et quels trajets vérifier |
+| Coût des primes | `bi.cout_primes`, `bi.historique_indicateurs`, `bi.trajets` | combien cela coûte, et si les trajets sont plausibles |
 | Jours bien-être | `bi.jours_bien_etre` | qui atteint 15 activités, par département |
 | Pratique sportive | `bi.pratique_sportive` | quels sports, combien, et les dernières activités |
 | Surveillance | `bi.suivi_etapes`, `bi.suivi_temps_reel` | le pipeline et le temps réel fonctionnent-ils |

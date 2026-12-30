@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "passages",
   "position": {
-    "x": 438,
-    "y": 190,
-    "z": 7000,
-    "height": 514,
-    "width": 826,
-    "tabOrder": 7000
+    "x": 24,
+    "y": 378,
+    "z": 24000,
+    "height": 330,
+    "width": 780,
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "tableEx",
@@ -38,25 +38,10 @@
                       "Entity": "Etapes"
                     }
                   },
-                  "Property": "flux"
+                  "Property": "libelle"
                 }
               },
-              "queryRef": "Etapes.flux",
-              "nativeQueryRef": "Flow",
-              "displayName": "Flow"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Etapes"
-                    }
-                  },
-                  "Property": "etape"
-                }
-              },
-              "queryRef": "Etapes.etape",
+              "queryRef": "Etapes.libelle",
               "nativeQueryRef": "Étape",
               "displayName": "Étape"
             },
@@ -83,27 +68,12 @@
                       "Entity": "Etapes"
                     }
                   },
-                  "Property": "lignes"
+                  "Property": "resultat"
                 }
               },
-              "queryRef": "Etapes.lignes",
-              "nativeQueryRef": "Lignes traitées",
-              "displayName": "Lignes traitées"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Etapes"
-                    }
-                  },
-                  "Property": "duree_s"
-                }
-              },
-              "queryRef": "Etapes.duree_s",
-              "nativeQueryRef": "Durée (s)",
-              "displayName": "Durée (s)"
+              "queryRef": "Etapes.resultat",
+              "nativeQueryRef": "Résultat ou cause de l'échec",
+              "displayName": "Résultat ou cause de l'échec"
             }
           ]
         }
@@ -146,7 +116,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "130D"
                 }
               }
             }
@@ -160,13 +130,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "190D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Etapes.flux"
+            "metadata": "Etapes.libelle"
           }
         },
         {
@@ -174,21 +144,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Etapes.etape"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
+                  "Value": "80D"
                 }
               }
             }
@@ -202,27 +158,45 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "135D"
+                  "Value": "360D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Etapes.lignes"
+            "metadata": "Etapes.resultat"
           }
-        },
+        }
+      ],
+      "values": [
         {
           "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "110D"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Etapes"
+                        }
+                      },
+                      "Property": "Couleur état"
+                    }
+                  }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Etapes.duree_s"
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Etapes.etat"
           }
         }
       ],
@@ -246,7 +220,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Détail des passages'"
+                  "Value": "'Historique du pipeline'"
                 }
               }
             }
@@ -255,5 +229,62 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "filtre_flux",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Etapes"
+              }
+            },
+            "Property": "flux"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "e",
+              "Entity": "Etapes",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "e"
+                          }
+                        },
+                        "Property": "flux"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'pipeline'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }
